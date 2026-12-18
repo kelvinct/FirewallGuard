@@ -14,8 +14,8 @@
 
 | Edition / 版本 / エディション / 에디션 | Supported OS / 支援系統 / 対応OS / 지원 OS | Download Link / 直接下載 / ダウンロード / 다운로드 |
 | :--- | :--- | :--- |
-| **🚀 Flagship Rust Edition**<br>旗艦原生版 · 旗舰原生版<br>フラッグシップ版 · 플래그십 에디션<br>*(< 10 MB RAM · EN/繁/简/JP/KR)* | Windows 10, Windows 11,<br>**Windows Server 2016 / 2019 / 2022 / 2025** | [**Download FirewallGuard.exe**](https://github.com) |
-| **🌐 Universal Server Edition**<br>通用伺服器版 · 通用服务器版<br>ユニバーサル版 · 유니버설 서버 에디션<br>*(EN/繁/简/JP/KR)* | **Windows Server 2012 / 2012 R2**,<br>Server 2016–2025 & Windows 10 / 11 | [**Download FirewallGuard_Server2012.exe**](https://github.com) |
+| **🚀 Flagship Rust Edition**<br>旗艦原生版 · 旗舰原生版<br>フラッグシップ版 · 플래그십 에디션<br>*(< 10 MB RAM · EN/繁/简/JP/KR)* | Windows 10, Windows 11,<br>**Windows Server 2016 / 2019 / 2022 / 2025** | [**Download FirewallGuard.exe**]([https://github.com](https://github.com/kelvinct/FirewallGuard/releases/download/v1.0.1/FirewallGuard.exe) |
+| **🌐 Universal Server Edition**<br>通用伺服器版 · 通用服务器版<br>ユニバーサル版 · 유니버설 서버 에디션<br>*(EN/繁/简/JP/KR)* | **Windows Server 2012 / 2012 R2**,<br>Server 2016–2025 & Windows 10 / 11 | [**Download FirewallGuard_Server2012.exe**](](https://github.com/kelvinct/FirewallGuard/releases/download/v1.0.1/FirewallGuard_Server2012.exe) |
 
 *(Single standalone executables · Auto UAC elevation · No installation required)*  
 *(單一獨立執行檔 · 自動管理員提權 · 免安裝零依賴 / 単一実行ファイル・自動管理者昇格・インストール不要 / 단일 실행 파일 · 자동 관리자 권한 상승 · 설치 불필요)*
