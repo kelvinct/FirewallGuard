@@ -8,12 +8,12 @@
 [![Languages](https://shields.io)](https://github.com)
 [![Trial](https://shields.io)](https://github.com)
 
-### 👉 Direct Downloads (30-Day Full Free Trial / 30 天全功能免費試用) 👈
+### 👉 Direct Downloads (v1.0.1 — 30-Day Full Free Trial / 30 天全功能免費試用) 👈
 
 | Edition / 版本 | Supported OS / 支援系統 | Download Link / 直接下載 |
 | :--- | :--- | :--- |
-| **🚀 Flagship Rust Edition**<br>旗艦原生版 (< 10 MB RAM · 繁/简/EN) | Windows 10, Windows 11,<br>**Windows Server 2016 / 2019 / 2022 / 2025** | [**Download FirewallGuard.exe**](https://github.com) |
-| **🌐 Universal 5-Language Edition**<br>五國語言通用版 (EN/繁/简/JP/KR) | **Windows Server 2012 / 2012 R2**,<br>Server 2016–2025 & Windows 10 / 11 | [**Download FirewallGuard_Server2012.exe**](https://github.com) |
+| **🚀 Flagship Rust Edition**<br>旗艦原生版 (< 10 MB RAM · 繁/简/EN) | Windows 10, Windows 11,<br>**Windows Server 2016 / 2019 / 2022 / 2025** | [**Download FirewallGuard.exe**](https://github.com/kelvinct/FirewallGuard/releases/download/v1.0.1/FirewallGuard.exe) |
+| **🌐 Universal 5-Language Edition**<br>五國語言通用版 (EN/繁/简/JP/KR) | **Windows Server 2012 / 2012 R2**,<br>Server 2016–2025 & Windows 10 / 11 | [**Download FirewallGuard_Server2012.exe**](https://github.com/kelvinct/FirewallGuard/releases/download/v1.0.1/FirewallGuard_Server2012.exe) |
 
 *(Single standalone executables · No installation or external runtime required / 單一獨立執行檔 · 免安裝零依賴)*
 
@@ -74,6 +74,6 @@ All editions include **one-time payment (no monthly subscription)**, **hardware 
 
 ## 📬 Support & Contact / 技術支援與聯繫
 
-
+* **WhatsApp / 即時客服**：`+852 9860 0473`
 * **Email / 客服信箱**：`kelvin.popsoft@gmail.com`
 * **Developer / 開發團隊**：PopSoft Studio
