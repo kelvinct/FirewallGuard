@@ -8,7 +8,7 @@
 [![Built With](https://shields.io)](https://github.com)
 [![Trial](https://shields.io)](https://github.com)
 
-### 👉 [**Download FirewallGuard.exe (v1.0.1 — 30-Day Free Trial)**](https://github.com) 👈
+### 👉 [**Download FirewallGuard.exe (v1.0.1 — 30-Day Free Trial)**]([https://github.com](https://github.com/kelvinct/FirewallGuard/releases/download/v1.0.1/FirewallGuard.exe) 👈
 *(Single standalone executable · No installation or external runtime required / 單一獨立執行檔 · 免安裝零依賴)*
 
 </div>
