@@ -11,10 +11,10 @@
 
 | Edition | Supported OS | Exclusive Highlights | Direct Download |
 | :--- | :--- | :--- | :--- |
-| **🚀 Flagship Rust Edition** | Windows 10, Windows 11,<br>**Windows Server 2016 / 2019 / 2022 / 2025** | **< 10 MB RAM** · Instant Native Launch · **Mobile QR PIN Web Admin** · **5-Min Dynamic Broadband IP Auto-Sync** · 1-Click Admin IP Removal · 5-Language UI | [**Download FirewallGuard.exe**](https://github.com/kelvinct/FirewallGuard/releases/download/v1.0.1/FirewallGuard.exe)) |
+| **🚀 Flagship Rust Edition** | Windows 10, Windows 11,<br>**Windows Server 2016 / 2019 / 2022 / 2025** | **< 10 MB RAM** · Instant Native Launch · **Mobile QR PIN Web Admin** · **5-Min Dynamic Broadband IP Auto-Sync** · 1-Click Admin IP Removal · 5-Language UI | [**Download FirewallGuard.exe**](https://github.com/kelvinct/FirewallGuard/releases/download/v1.0.1/FirewallGuard.exe) |
 | **🌐 Universal Server Edition** | **Windows Server 2012 / 2012 R2**,<br>Server 2016–2025 & Windows 10 / 11 | **Zero-Dependency Legacy Server Savior** (Runs natively on Server 2012/2012 R2) · **High-Contrast Large Typography** · Dual-Pane Live Log Monitor · 5-Language UI | [**Download FirewallGuard_Server2012.exe**](https://github.com/kelvinct/FirewallGuard/releases/download/v1.0.1/FirewallGuard_Server2012.exe) |
 
-*(Single standalone executables · Auto UAC elevation · Shared License Keys across both editions)*
+*(Single standalone executables · Auto UAC elevation · Buy One License, Switch Freely Between Both Editions)*
 
 </div>
 
@@ -30,6 +30,7 @@
 
 Both editions share the exact same **Windows Kernel Firewall Engine**, **AI Probe Trap**, **DNS & Admin Safe-Guard**, **Deep Security Audit**, **5-Language UI**, and **License Key System**:
 
+* **🔄 Seamless Cross-Edition Switching (Buy One, Use Both on the Same PC):** Both editions share the **exact same License Key, hardware fingerprint, and `ProgramData` configuration**. You can freely switch between the **Flagship Rust Edition** and **Universal Server Edition** on the same licensed PC anytime—configure easily with large-print UI, run 24/7 with < 10 MB RAM, or upgrade seamlessly from Windows Server 2012 to Server 2025 with zero extra cost.
 * **🚀 Choose `FirewallGuard.exe` (Flagship Rust Edition)** if you run **Cloud VPS, Modern Windows Server (2016–2025), or Home/Office DMZ Hosts**:
   * **Ultra-Low Footprint (< 10 MB RAM):** Compiled in pure Rust for zero-lag instant startup and near-zero background resource usage.
   * **Mobile Camera QR Web Admin:** Scan the on-screen QR code with your phone to auto-login and manage firewall rules or unban IPs remotely on the go.
@@ -95,6 +96,7 @@ Choose between an affordable **1-Year Annual Plan** or **One-Time Lifetime Licen
 ---
 
 ## 🌐 Complete Multi-Language Guides / 完整多語言說明書 (繁 · 简 · JP · KR)
+
 <details>
 <summary><b>🇭🇰 🇹🇼 點擊展開：繁體中文完整產品說明書（功能對比 · 價目表 · 啟用與換機遷移）</b></summary>
 <br>
@@ -103,8 +105,9 @@ Choose between an affordable **1-Year Annual Plan** or **One-Time Lifetime Licen
 **FirewallGuard Pro** 是一款專為 **Windows Server (2012–2025)**、**雲端 VPS** 及 **家用/公司 DMZ 主機** 打造的原生單一執行檔安全防護與深度審計工具。直接調用 Windows 原生防火牆底層引擎，一鍵阻擋全球惡意掃描、主動誘捕 AI 探測機器人、排查系統入侵後門並防範 RDP 暴力破解。
 
 ### 🎯 如何選擇適合您的版本？
-兩個版本共用同一套 **Windows 核心防火牆引擎**、**AI 主動誘捕**、**DNS 防誤封保護**、**深度安全審計**、**五國語言介面** 以及 **金鑰授權系統**（金鑰完全互通）：
+兩個版本共用同一套 **Windows 核心防火牆引擎**、**AI 主動誘捕**、**DNS 防誤封保護**、**深度安全審計**、**五國語言介面** 以及 **金鑰授權系統**：
 
+* **🔄 買一套＝雙引擎無縫切換（同機共用同一把金鑰）：** 兩個版本共用完全相同的啟用金鑰、硬體指紋與 `ProgramData` 設定檔。在同一台已授權主機上，您可以隨時自由切換使用 **旗艦原生版** 與 **通用伺服器版**（例如先用大字體通用版輕鬆設定，再切換成 <10MB 旗艦版 24 小時常駐，或日後從 Server 2012 升級到 Server 2025 時無縫沿用），完全零額外費用。
 * **🚀 旗艦原生版 (`FirewallGuard.exe`)** — 推薦給 **雲端 VPS、Windows 10/11 及 Server 2016–2025** 用戶：
   * **極致輕量 (< 10 MB 記憶體)：** 純 Rust 原生編譯，毫秒級秒開啟動，背景資源佔用趨近於零。
   * **手機相機掃碼遙距管理後台：** 手機相機掃描 QR Code 即可免打字登入，出街隨時放行或封鎖 IP。
@@ -152,8 +155,9 @@ Choose between an affordable **1-Year Annual Plan** or **One-Time Lifetime Licen
 **FirewallGuard Pro** 是一款专为 **Windows Server (2012–2025)**、**云端 VPS** 及 **家用/公司 DMZ 主机** 打造的原生单一执行档安全防护与深度审计工具。直接调用 Windows 原生防火墙底层引擎，一键阻挡全球恶意扫描、主动诱捕 AI 探测机器人、排查系统入侵后门并防范 RDP 暴力破解。
 
 ### 🎯 如何选择适合您的版本？
-两个版本共用同一套 **Windows 内核防火墙引擎**、**AI 主动诱捕**、**DNS 防误封保护**、**深度安全审计**、**五国语言界面** 以及 **密钥授权系统**（密钥完全互通）：
+两个版本共用同一套 **Windows 内核防火墙引擎**、**AI 主动诱捕**、**DNS 防误封保护**、**深度安全审计**、**五国语言界面** 以及 **密钥授权系统**：
 
+* **🔄 买一套＝双引擎无缝切换（同机共用同一把密钥）：** 两个版本共用完全相同的激活密钥、硬件指纹与 `ProgramData` 配置文件。在同一台已授权主机上，您可以随时自由切换使用 **旗舰原生版** 与 **通用服务器版**（例如先用大字体通用版轻松配置，再切换成 <10MB 旗舰版 24 小时常驻，或日后从 Server 2012 升级到 Server 2025 时无缝沿用），完全零额外费用。
 * **🚀 旗舰原生版 (`FirewallGuard.exe`)** — 推荐给 **云端 VPS、Windows 10/11 及 Server 2016–2025** 用户：
   * **极致轻量 (< 10 MB 内存)：** 纯 Rust 原生编译，毫秒级秒开启动，后台资源占用趋近于零。
   * **手机相机扫码远程管理后台：** 手机相机扫描 QR Code 即可免打字登录，外出随时放行或封禁 IP。
@@ -192,6 +196,7 @@ Choose between an affordable **1-Year Annual Plan** or **One-Time Lifetime Licen
 5. **更换主机迁移**：在旧主机点击 **「🔄 注销并迁移授权」** 解除旧机授权并自动复制防伪 `DEACT-...` 离线注销凭证，连同新机 Machine ID 发送给我们即可免费换发新密钥。
 
 </details>
+
 <details>
 <summary><b>🇯🇵 クリックして展開：日本語 完全製品ガイド（エディション比較・機能・料金・移行手順）</b></summary>
 <br>
@@ -202,6 +207,7 @@ Choose between an affordable **1-Year Annual Plan** or **One-Time Lifetime Licen
 ### 🎯 エディションの選び方
 両エディションとも共通の **カーネルファイアウォールエンジン**、**AIプローブトラップ**、**DNS誤遮断保護**、**詳細セキュリティ監査**、**5言語UI**、**ライセンスキー体系** を搭載しています：
 
+* **🔄 1つのライセンスで両エディションを自由切替（同一PC内共通）：** 両エディションは全く同じライセンスキー・ハードウェア指紋・`ProgramData` 設定を共有します。同一の認証済みPCであれば、大文字のユニバーサル版で設定した後に超軽量 <10MB のフラッグシップ版へ切り替えたり、将来 Server 2012 から Server 2025 へアップグレードしても追加費用なしでそのまま利用できます。
 * **🚀 フラッグシップ版 (`FirewallGuard.exe`)** — **クラウドVPS、Windows 10/11、Server 2016–2025** 向け：
   * **超軽量フットプリント (< 10 MB RAM)：** 純粋なRust製ネイティブバイナリで即座に起動し、バックグラウンド負荷はほぼゼロです。
   * **スマホQRコードWeb管理画面：** 画面のQRコードをスマホカメラで読み取るだけで自動ログインし、外出先からルール管理やIP遮断解除が可能です。
@@ -240,6 +246,7 @@ Choose between an affordable **1-Year Annual Plan** or **One-Time Lifetime Licen
 5. **サーバー交換時の移行**：旧サーバーで **「🔄 ライセンス解除・移行」** をクリックすると旧PCが解除され `DEACT-...` 解除証明書がコピーされます。新しいマシンIDと合わせてお送りいただければ無料で再発行いたします。
 
 </details>
+
 <details>
 <summary><b>🇰🇷 클릭하여 펼치기: 한국어 전체 제품 안내서 (에디션 비교 · 기능 · 요금제 · 인증 및 이전)</b></summary>
 <br>
@@ -250,6 +257,7 @@ Choose between an affordable **1-Year Annual Plan** or **One-Time Lifetime Licen
 ### 🎯 에디션 선택 가이드
 두 에디션 모두 동일한 **Windows 커널 방화벽 엔진**, **AI 탐지 트랩**, **DNS 오차단 보호**, **심층 보안 감사**, **5개 국어 UI** 및 **라이선스 키 시스템**을 공유합니다:
 
+* **🔄 단일 라이선스로 두 에디션 자유 전환 (동일 PC 완벽 호환):** 두 에디션은 동일한 라이선스 키, 하드웨어 지문 및 `ProgramData` 설정을 공유합니다. 동일한 인증된 PC에서는 언제든지 추가 비용 없이 **플래그십 에디션**과 **유니버설 서버 에디션**을 자유롭게 전환하여 사용할 수 있습니다(큰 글꼴 버전으로 쉽게 설정 후 <10MB 플래그십 버전으로 24시간 상시 운영하거나 Server 2012에서 Server 2025로 업그레이드 시에도 그대로 유지).
 * **🚀 플래그십 에디션 (`FirewallGuard.exe`)** — **클라우드 VPS, Windows 10/11 및 Server 2016–2025** 권장:
   * **10MB 미만 초경량 메모리：** 순수 Rust 네이티브 컴파일로 지연 없이 즉시 실행되며 백그라운드 점유율이 거의 없습니다.
   * **모바일 QR 코드 원격 웹 관리：** 스마트폰 카메라로 화면의 QR 코드를 스캔하면 자동 로그인되어 외부에서도 규칙 관리 및 차단 해제가 가능합니다.
@@ -288,3 +296,4 @@ Choose between an affordable **1-Year Annual Plan** or **One-Time Lifetime Licen
 5. **서버 교체 시 라이선스 이전**: 기존 서버에서 **「🔄 라이선스 해제 및 이전」**을 클릭하면 기존 PC 인증이 해제되고 `DEACT-...` 해제 증명서가 복사됩니다. 새 서버의 머신 ID와 함께 보내주시면 무료로 새 키를 발급해 드립니다.
 
 </details>
+
