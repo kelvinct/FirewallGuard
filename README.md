@@ -3,9 +3,11 @@
 # 🛡 FirewallGuard Pro
 **Lightweight Geo-IP, AI Probe Trap, Deep Breach Audit & Anti-Bruteforce Windows Security Firewall Manager**
 
-[![Platform](https://shields.io)](https://github.com)
-[![Languages](https://shields.io)](https://github.com)
-[![Trial](https://shields.io)](https://github.com)
+[![Platform](https://img.shields.io/badge/Platform-Windows-blue?style=for-the-badge&logo=windows)](https://github.com)
+[![Language](https://img.shields.io/badge/Language-Rust-orange?style=for-the-badge&logo=rust)](https://github.com)
+[![License](https://img.shields.io/badge/License-Commercial-green?style=for-the-badge)](https://github.com)
+[![Trial](https://img.shields.io/badge/Trial-30_Days_Free-yellow?style=for-the-badge)](https://github.com)
+
 
 ### 👉 Direct Downloads (30-Day Full Free Trial) 👈
 
@@ -59,19 +61,22 @@ Both editions share the exact same **Windows Kernel Firewall Engine**, **AI Prob
 
 Choose between an affordable **1-Year Annual Plan** or **One-Time Lifetime Licenses** (with hardware fingerprint binding, offline expiry protection, and self-service license transfer):
 
-| License Tier | Devices | Duration | Price (HKD) | Best For |
-| :--- | :--- | :--- | :--- | :--- |
-| **Free Trial** | 1 PC / Server | **30 Days** | **Free / HK$0** | Full Pro features unlocked for 30 days |
-| **Annual Plan (`1YR`)** | **1** Windows PC / Server | **1 Year (365 Days)** | **HK$2,000 / yr** | Flexible yearly budget & annual renewal |
-| **Personal Lifetime (`PRO1`)** | **1** Windows PC / Server | **Lifetime** | **HK$10,000** | Single host with zero recurring fees |
-| **Multi-Server Lifetime (`PRO3`)** | **3** Windows PCs / Servers | **Lifetime** | **HK$15,000** | Production + Staging + Backup servers |
-| **Enterprise Lifetime (`ENTP`)** | **10** Windows PCs / Servers | **Lifetime** | **HK$26,800** | Corporate IT departments & system integrators |
+## 💎 Pricing & License Tiers (Launch Offer: 30% OFF with Code `LAUNCH30`)
+
+> **🎉 Limited Early-Bird Offer:** First **20 buyers** get **30% OFF** any plan on our [**Global Online Store (Credit Card / Apple Pay / PayPal)**](https://popsoft.gumroad.com/l/bhtju)) using promo code **`LAUNCH30`**!
+
+* **Free Trial (30 Days):** **Free / $0** — Full Pro features unlocked on 1 PC or Server.
+* **Annual Plan (`1YR` — 1 PC / Server, 1 Year):** Standard HK$2,000 *(US$295)* ➔ **Early-Bird (`LAUNCH30`): HK$1,400 *(US$206.50)***
+* **Personal Lifetime (`PRO1` — 1 PC / Server, Lifetime):** Standard HK$10,000 *(US$1,480)* ➔ **Early-Bird (`LAUNCH30`): HK$7,000 *(US$1,036)***
+* **Multi-Server Lifetime (`PRO3` — 3 PCs / Servers, Lifetime):** Standard HK$15,000 *(US$2,220)* ➔ **Early-Bird (`LAUNCH30`): HK$10,500 *(US$1,554)***
+* **Enterprise Lifetime (`ENTP` — 10 PCs / Servers, Lifetime):** Standard HK$26,800 *(US$3,950)* ➔ **Early-Bird (`LAUNCH30`): HK$18,760 *(US$2,765)***
+
 
 ---
 
 ## 🔑 How to Purchase, Activate & Transfer
 
-1. **Download & Run:** Download [`FirewallGuard.exe`](https://github.com) or [`FirewallGuard_Server2012.exe`](https://github.com) and double-click to launch with Admin rights. Enjoy **30 days** of full-featured free trial.
+1. **Download & Run:** Download [`FirewallGuard.exe`](https://github.com) or [`FirewallGuard_Server2012.exe`](https://github.com/kelvinct/FirewallGuard/releases/download/v1.0.1/FirewallGuard.ex)) and double-click to launch with Admin rights. Enjoy **30 days** of full-featured free trial.
 2. **Select Tier & Scan QR:** Click **★ Activate License** in the top bar, choose `1YR`, `PRO1`, `PRO3`, or `ENTP`, and scan the built-in **PayMe** or **AlipayHK** QR code (click image to zoom; note your Machine ID and save the payment screenshot).
 3. **Send Machine ID & Screenshot:** Click **● WhatsApp Receipt** (`+852 9860 0473`) or **✉ Email Request** (`kelvin.popsoft@gmail.com`) inside the app to send your selected plan, expiry date, Hardware Machine ID(s) (`FW2-XXXX-XXXX`), and payment screenshot.
 4. **Activate Access:** Paste your `FWG3-1YR-...` or `FWG2-...` license key(s) into the activation box to unlock your license.
