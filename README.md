@@ -11,7 +11,7 @@
 
 | Edition | Supported OS | Exclusive Highlights | Direct Download |
 | :--- | :--- | :--- | :--- |
-| **🚀 Flagship Rust Edition** | Windows 10, Windows 11,<br>**Windows Server 2016 / 2019 / 2022 / 2025** | **< 10 MB RAM** · Instant Native Launch · **Mobile QR PIN Web Admin** · **5-Min Dynamic Broadband IP Auto-Sync** · 1-Click Admin IP Removal · 5-Language UI | [**Download FirewallGuard.exe**](https://github.com/kelvinct/FirewallGuard/releases/download/v1.0.1/FirewallGuard.exe) |
+| **🚀 Flagship Rust Edition** | Windows 10, Windows 11,<br>**Windows Server 2016 / 2019 / 2022 / 2025** | **< 10 MB RAM** · Instant Native Launch · **Mobile QR PIN Web Admin** · **5-Min Dynamic Broadband IP Auto-Sync** · 1-Click Admin IP Removal · 5-Language UI | [**Download FirewallGuard.exe**](https://github.com/kelvinct/FirewallGuard/releases/download/v1.0.1/FirewallGuard.exe)) |
 | **🌐 Universal Server Edition** | **Windows Server 2012 / 2012 R2**,<br>Server 2016–2025 & Windows 10 / 11 | **Zero-Dependency Legacy Server Savior** (Runs natively on Server 2012/2012 R2) · **High-Contrast Large Typography** · Dual-Pane Live Log Monitor · 5-Language UI | [**Download FirewallGuard_Server2012.exe**](https://github.com/kelvinct/FirewallGuard/releases/download/v1.0.1/FirewallGuard_Server2012.exe) |
 
 *(Single standalone executables · Auto UAC elevation · Shared License Keys across both editions)*
@@ -20,8 +20,81 @@
 
 ---
 
-## 🌐 Complete Multi-Language Guides / 完整多語言說明書 (繁 · 简 · JP · KR)
+## 📖 Overview
 
+**FirewallGuard Pro** is a blazing-fast, lightweight Windows security firewall manager and breach-auditing suite engineered specifically for **Windows Server (2012–2025)**, **Cloud VPS**, and **Home/Office DMZ hosts**. It directly controls the Windows Defender Firewall kernel engine to block global port scanners, trap AI reconnaissance bots, restrict web access by country, audit system backdoors, and stop RDP brute-force attacks automatically.
+
+---
+
+## 🎯 Which Edition Should You Choose?
+
+Both editions share the exact same **Windows Kernel Firewall Engine**, **AI Probe Trap**, **DNS & Admin Safe-Guard**, **Deep Security Audit**, **5-Language UI**, and **License Key System**:
+
+* **🚀 Choose `FirewallGuard.exe` (Flagship Rust Edition)** if you run **Cloud VPS, Modern Windows Server (2016–2025), or Home/Office DMZ Hosts**:
+  * **Ultra-Low Footprint (< 10 MB RAM):** Compiled in pure Rust for zero-lag instant startup and near-zero background resource usage.
+  * **Mobile Camera QR Web Admin:** Scan the on-screen QR code with your phone to auto-login and manage firewall rules or unban IPs remotely on the go.
+  * **5-Minute Dynamic Broadband IP Auto-Sync:** Automatically detects ISP dynamic IP changes every 5 minutes and updates your Admin Whitelist—preventing lockouts when your router reconnects.
+  * **1-Click Individual Admin IP Removal:** Remove outdated IPs directly from the Admin Whitelist with instant firewall rule updates.
+* **🌐 Choose `FirewallGuard_Server2012.exe` (Universal Server Edition)** if you manage **Legacy Enterprise Servers (Windows Server 2012 / 2012 R2)** or prefer **Large-Print Ergonomics**:
+  * **Built for Legacy Production Servers:** Microsoft has ended support for Server 2012/2012 R2, and 99% of modern security suites fail to install. This standalone binary runs out-of-the-box with zero runtime dependencies to protect ERP, accounting, and SQL servers.
+  * **High-Contrast Large UI & Hover Tooltips:** Designed with clear large fonts, full-screen responsive dual-pane live logs, and interactive tooltip bubbles on every control.
+
+---
+
+## ✨ Key Features
+
+| Feature | Description |
+| :--- | :--- |
+| **🤖 AI Probe Trap & DNS Safe-Guard** | Configurable decoy trap ports (`22, 23, 445, 1433, 3306, 6379, 11434`, etc.) for zero-tolerance banning on first probe, automatic `/24` subnet escalation with built-in **DNS Server & Admin Whitelist Safe-Guard**, visual architecture diagram, and a **3-second `● LIVE` pulse monitor**. |
+| **🔍 Deep Security Audit & Advanced Defense** | 1-click audit for SQL Server `xp_cmdshell` hardening, hidden local Administrators, suspicious scheduled tasks, rogue remote tools (`AnyDesk`/`TeamViewer` in `ProgramData`/`Public`), startup keys, and Port `445` exposure—plus **Allowed Accounts Whitelist**, **Post-Ban Webhook/Command (`###IP###`)**, and **Custom App Log Scanner (`<HOST>`)**. |
+| **🌍 Country / Geo-IP Whitelisting** | Automatically fetches the latest IPv4 CIDR blocks from APNIC for your chosen ISO country codes (`HK,TW,CN,SG,JP,KR,US`, etc.), batching them cleanly into high-performance Windows Firewall rules (500 CIDRs/rule). |
+| **🔄 Dynamic Broadband IP Auto-Sync** | Checks your ISP public IP every 5 minutes (Flagship Edition) or via 1-click fetch. Whenever your dynamic broadband IP changes, FirewallGuard automatically updates your Admin Whitelist and reloads firewall rules—preventing lockouts. |
+| **📱 Mobile QR PIN Web Admin** | Built-in lightweight web dashboard (Flagship Edition) restricted strictly to Admin IPs and LAN/VPN subnets. Scan the on-screen QR code with your phone camera to auto-login and manage rules or unban IPs on the go. |
+| **👓 Large-Font 5-Language UI & Auto-Save** | High-contrast large typography with interactive hover tooltips across all controls, supporting instant switching and persistent preference saving across **English**, **繁體中文**, **简体中文**, **日本語**, and **한국어**. |
+
+---
+
+## 💎 Pricing & License Tiers
+
+Choose between an affordable **1-Year Annual Plan** or **One-Time Lifetime Licenses** (with hardware fingerprint binding, offline expiry protection, and self-service license transfer):
+
+| License Tier | Devices | Duration | Price (HKD) | Best For |
+| :--- | :--- | :--- | :--- | :--- |
+| **Free Trial** | 1 PC / Server | **30 Days** | **Free / HK$0** | Full Pro features unlocked for 30 days |
+| **Annual Plan (`1YR`)** | **1** Windows PC / Server | **1 Year (365 Days)** | **HK$2,000 / yr** | Flexible yearly budget & annual renewal |
+| **Personal Lifetime (`PRO1`)** | **1** Windows PC / Server | **Lifetime** | **HK$10,000** | Single host with zero recurring fees |
+| **Multi-Server Lifetime (`PRO3`)** | **3** Windows PCs / Servers | **Lifetime** | **HK$15,000** | Production + Staging + Backup servers |
+| **Enterprise Lifetime (`ENTP`)** | **10** Windows PCs / Servers | **Lifetime** | **HK$26,800** | Corporate IT departments & system integrators |
+
+---
+
+## 🔑 How to Purchase, Activate & Transfer
+
+1. **Download & Run:** Download [`FirewallGuard.exe`](https://github.com) or [`FirewallGuard_Server2012.exe`](https://github.com) and double-click to launch with Admin rights. Enjoy **30 days** of full-featured free trial.
+2. **Select Tier & Scan QR:** Click **★ Activate License** in the top bar, choose `1YR`, `PRO1`, `PRO3`, or `ENTP`, and scan the built-in **PayMe** or **AlipayHK** QR code (click image to zoom; note your Machine ID and save the payment screenshot).
+3. **Send Machine ID & Screenshot:** Click **● WhatsApp Receipt** (`+852 9860 0473`) or **✉ Email Request** (`kelvin.popsoft@gmail.com`) inside the app to send your selected plan, expiry date, Hardware Machine ID(s) (`FW2-XXXX-XXXX`), and payment screenshot.
+4. **Activate Access:** Paste your `FWG3-1YR-...` or `FWG2-...` license key(s) into the activation box to unlock your license.
+5. **Hardware Migration:** To move an active license to a new server, click **🔄 Deactivate & Transfer** on the old PC to deactivate it and copy your signed Deactivation Receipt (`DEACT-...`), then send it with your new Machine ID via WhatsApp or Email for a free replacement key.
+
+---
+
+## 💻 System Requirements
+
+* **Flagship Rust Edition (`FirewallGuard.exe`):** Windows 10, Windows 11, Windows Server 2016 / 2019 / 2022 / 2025 (64-bit)
+* **Universal Server Edition (`FirewallGuard_Server2012.exe`):** Windows Server 2012 / 2012 R2, Server 2016 / 2019 / 2022 / 2025, Windows 10 / 11 (64-bit)
+* **Permissions:** Administrator privileges required to manage Windows Defender Firewall rules (built-in UAC prompt).
+
+---
+
+## 📬 Support & Contact
+
+* **WhatsApp:** `+852 9860 0473`
+* **Email:** `kelvin.popsoft@gmail.com`
+* **Developer:** PopSoft Studio
+
+---
+
+## 🌐 Complete Multi-Language Guides / 完整多語言說明書 (繁 · 简 · JP · KR)
 <details>
 <summary><b>🇭🇰 🇹🇼 點擊展開：繁體中文完整產品說明書（功能對比 · 價目表 · 啟用與換機遷移）</b></summary>
 <br>
@@ -119,7 +192,6 @@
 5. **更换主机迁移**：在旧主机点击 **「🔄 注销并迁移授权」** 解除旧机授权并自动复制防伪 `DEACT-...` 离线注销凭证，连同新机 Machine ID 发送给我们即可免费换发新密钥。
 
 </details>
-
 <details>
 <summary><b>🇯🇵 クリックして展開：日本語 完全製品ガイド（エディション比較・機能・料金・移行手順）</b></summary>
 <br>
@@ -156,128 +228,63 @@
 | :--- | :--- | :--- | :--- | :--- |
 | **無料試用 (Free Trial)** | 1 PC / Server | **30日間** | **無料 / HK$0** | 30日間すべてのPro機能を無料体験 |
 | **1年間ライセンス (`1YR`)** | **1** 台 | **1年間 (365日)** | **HK$2,000 / 年** | 柔軟な年間予算・手軽な導入 |
+| **永久ライセンス (`PRO1`)** | **1** 台 | **永久 (Lifetime)** | **HK$10,000** | 1台買い切り・追加更新費用なし |
+| **3台永久ライセンス (`PRO3`)** | **3** 台 | **永久 (Lifetime)** | **HK$15,000** | 複数VPS・本番/検証サーバー構成 |
+| **法人10台永久ライセンス (`ENTP`)** | **10** 台 | **永久 (Lifetime)** | **HK$26,800** | 企業IT部門・システムインテグレーター向け |
 
-| 永久ライセンス (PRO1) | 1 台 | 永久 (Lifetime) | HK$10,000 | 1台買い切り・追加更新費用なし |
-| 3台永久ライセンス (PRO3) | 3 台 | 永久 (Lifetime) | HK$15,000 | 複数VPS・本番/検証サーバー構成 |
-| 法人10台永久ライセンス (ENTP) | 10 台 | 永久 (Lifetime) | HK$26,800 | 企業IT部門・システムインテグレーター向け |
+### 🔑 購入・認証・サーバー移行手順
+1. **ダウンロード＆実行**：対応エディションをダウンロードし、管理者権限で起動します（30日間無料試用）。
+2. **プラン選択＆QR決済**：上部の **「★ ライセンス認証」** をクリックし、`1YR` / `PRO1` / `PRO3` / `ENTP` を選択して **PayMe** または **AlipayHK** のQRコードで決済します（クリックで拡大可能）。
+3. **マシンID＆決済画面送信**：アプリ内の **「● WhatsApp 送信」** (`+852 9860 0473`) または **「✉ メール申請」** (`kelvin.popsoft@gmail.com`) からマシンID (`FW2-XXXX-XXXX`) と決済スクリーンショットをお送りください。
+4. **キー入力・有効化**：発行された `FWG3-1YR-...` または `FWG2-...` キーを入力して有効化します。
+5. **サーバー交換時の移行**：旧サーバーで **「🔄 ライセンス解除・移行」** をクリックすると旧PCが解除され `DEACT-...` 解除証明書がコピーされます。新しいマシンIDと合わせてお送りいただければ無料で再発行いたします。
 
-🔑 購入・認証・サーバー移行手順
+</details>
+<details>
+<summary><b>🇰🇷 클릭하여 펼치기: 한국어 전체 제품 안내서 (에디션 비교 · 기능 · 요금제 · 인증 및 이전)</b></summary>
+<br>
 
-1. ダウンロード＆実行：対応エディションをダウンロードし、管理者権限で起動します（30日間無料試用）。
-2. プラン選択＆QR決済：上部の 「★ ライセンス認証」 をクリックし、1YR / PRO1 / PRO3 / ENTP を選択して PayMe または AlipayHK のQRコードで決済します（クリックで拡大可能）。
-3. マシンID＆決済画面送信：アプリ内の 「● WhatsApp 送信」 (+852 9860 0473) または 「✉ メール申請」 (kelvin.popsoft@gmail.com) からマシンID (FW2-XXXX-XXXX) と決済スクリーンショットをお送りください。
-4. キー入力・有効化：発行された FWG3-1YR-... または FWG2-... キーを入力して有効化します。
-5. サーバー交換時の移行：旧サーバーで 「🔄 ライセンス解除・移行」 をクリックすると旧PCが解除され DEACT-... 解除証明書がコピーされます。新しいマシンIDと合わせてお送りいただければ無料で再発行いたします。
-🇰🇷 클릭하여 펼치기: 한국어 전체 제품 안내서 (에디션 비교 · 기능 · 요금제 · 인증 및 이전)
+### 📖 제품 개요
+**FirewallGuard Pro**는 **Windows Server (2012–2025)**, **클라우드 VPS** 및 **사무실/가정용 DMZ 호스트**를 위해 설계된 초경량 초고속 Windows 보안 방화벽 관리 및 심층 침해 감사 프로그램입니다. Windows Defender 방화벽 커널 엔진을 직접 제어하여 전 세계 포트 스캐너와 AI 정찰 봇을 능동적으로 유인·차단하고, 국가별 웹 접근 제한 및 RDP 무차별 대입 공격을 자동으로 방어합니다.
 
+### 🎯 에디션 선택 가이드
+두 에디션 모두 동일한 **Windows 커널 방화벽 엔진**, **AI 탐지 트랩**, **DNS 오차단 보호**, **심층 보안 감사**, **5개 국어 UI** 및 **라이선스 키 시스템**을 공유합니다:
 
-📖 제품 개요
+* **🚀 플래그십 에디션 (`FirewallGuard.exe`)** — **클라우드 VPS, Windows 10/11 및 Server 2016–2025** 권장:
+  * **10MB 미만 초경량 메모리：** 순수 Rust 네이티브 컴파일로 지연 없이 즉시 실행되며 백그라운드 점유율이 거의 없습니다.
+  * **모바일 QR 코드 원격 웹 관리：** 스마트폰 카메라로 화면의 QR 코드를 스캔하면 자동 로그인되어 외부에서도 규칙 관리 및 차단 해제가 가능합니다.
+  * **5분 주기 유동 IP 자동 동기화：** 유동 IP 변경 여부를 5분마다 자동 감지하여 관리자 화이트리스트를 업데이트함으로써 원격 접속 잠김을 방지합니다.
+  * **관리자 IP 개별 원클릭 삭제：** 화이트리스트 목록에서 이전 IP를 개별적으로 즉시 삭제할 수 있습니다.
+* **🌐 유니버설 서버 에디션 (`FirewallGuard_Server2012.exe`)** — **Windows Server 2012 / 2012 R2** 또는 큰 글씨 UI 선호 관리자 권장:
+  * **레거시 서버 구원자：** 지원이 종료된 Server 2012/2012 R2 환경에서도 별도 런타임 설치 없이 즉시 실행되어 ERP, 회계 및 SQL 서버를 안전하게 보호합니다.
+  * **고대비 큰 글꼴 & 마우스 오버 툴팁：** 가독성이 뛰어난 큰 글씨, 전체 화면 2분할 실시간 로그 감시 및 모든 버튼의 상세 설명 툴팁을 제공합니다.
 
-FirewallGuard Pro는 Windows Server (2012–2025), 클라우드 VPS 및 사무실/가정용 DMZ 호스트를 위해 설계된 초경량 초고속 Windows 보안 방화벽 관리 및 심층 침해 감사 프로그램입니다. Windows Defender 방화벽 커널 엔진을 직접 제어하여 전 세계 포트 스캐너와 AI 정찰 봇을 능동적으로 유인·차단하고, 국가별 웹 접근 제한 및 RDP 무차별 대입 공격을 자동으로 방어합니다.
+### ✨ 핵심 기능
 
-🎯 에디션 선택 가이드
+| 기능 모듈 | 상세 설명 |
+| :--- | :--- |
+| **🤖 AI 탐지 능동 트랩 및 DNS 오차단 보호** | 위험 포트(`22, 23, 445, 1433, 3306, 6379, 11434` 등)를 스캔하는 외부 IP를 첫 탐지 즉시 영구 차단합니다. 동일 `/24` 서브넷에서 2개 이상의 공격이 감지되면 `/24` 대역 전체를 자동 차단합니다(**DNS 서버 및 관리자 화이트리스트 보호 기능 내장**). **3초 주기 `● LIVE` 실시간 감시 표시등**과 작동 구조도를 지원합니다. |
+| **🔍 심층 보안 감사 및 고급 방어 확장** | SQL Server `xp_cmdshell` 차단, 숨겨진 로컬 관리자, 최근 7일간의 의심 예약 작업, `ProgramData`/`Public` 내 비표준 원격 도구(AnyDesk/TeamViewer), 시작 프로그램 및 `445` 포트 노출을 원클릭 점검합니다. **허용 계정 목록**, **차단 후 실행 명령(`###IP###`)**, **사용자 지정 로그 스캔(`<HOST>`)**을 지원합니다. |
+| **🌍 국가별 Geo-IP 화이트리스트** | 선택한 ISO 국가 코드(`KR,JP,HK,TW,CN,SG,US` 등)의 최신 IPv4 CIDR 대역을 APNIC에서 자동 동기화하여 500개 단위로 일괄 적용합니다. |
+| **🔄 유동 공인 IP 자동 동기화** | 공인 IP 변경을 자동 감지하여 방화벽 화이트리스트를 재구성하므로 인터넷 재연결 후에도 접속이 차단되지 않습니다. |
+| **📱 모바일 QR 코드 원격 웹 관리** | 관리자 IP 및 LAN/VPN 내부망에서만 접근 가능한 경량 웹 대시보드를 내장(플래그십 에디션)했습니다. |
+| **👓 5개 국어 지원 및 설정 자동 저장** | **한국어** · **日本語** · **English** · **繁體中文** · **简体中文** 즉시 전환 및 선택한 언어 설정을 자동으로 저장합니다. |
 
-두 에디션 모두 동일한 Windows 커널 방화벽 엔진, AI 탐지 트랩, DNS 오차단 보호, 심층 보안 감사, 5개 국어 UI 및 라이선스 키 시스템을 공유합니다:
-• 🚀 플래그십 에디션 (FirewallGuard.exe) — 클라우드 VPS, Windows 10/11 및 Server 2016–2025 권장:
-	• 10MB 미만 초경량 메모리: 순수 Rust 네이티브 컴파일로 지연 없이 즉시 실행되며 백그라운드 점유율이 거의 없습니다.
-	• 모바일 QR 코드 원격 웹 관리: 스마트폰 카메라로 화면의 QR 코드를 스캔하면 자동 로그인되어 외부에서도 규칙 관리 및 차단 해제가 가능합니다.
-	• 5분 주기 유동 IP 자동 동기화: 유동 IP 변경 여부를 5분마다 자동 감지하여 관리자 화이트리스트를 업데이트함으로써 원격 접속 잠김을 방지합니다.
-	• 관리자 IP 개별 원클릭 삭제: 화이트리스트 목록에서 이전 IP를 개별적으로 즉시 삭제할 수 있습니다.
-• 🌐 유니버설 서버 에디션 (FirewallGuard_Server2012.exe) — Windows Server 2012 / 2012 R2 또는 큰 글씨 UI 선호 관리자 권장:
-	• 레거시 서버 구원자: 지원이 종료된 Server 2012/2012 R2 환경에서도 별도 런타임 설치 없이 즉시 실행되어 ERP, 회계 및 SQL 서버를 안전하게 보호합니다.
-	• 고대비 큰 글꼴 & 마우스 오버 툴팁: 가독성이 뛰어난 큰 글씨, 전체 화면 2분할 실시간 로그 감시 및 모든 버튼의 상세 설명 툴팁을 제공합니다.
+### 💎 라이선스 요금제 (HKD)
 
-✨ 핵심 기능
+| 라이선스 요금제 | 대수 | 유효 기간 | 가격 (HKD) | 추천 대상 |
+| :--- | :--- | :--- | :--- | :--- |
+| **무료 체험 (Free Trial)** | 1 PC / Server | **30일** | **무료 / HK$0** | 30일간 모든 Pro 기능 무료 체험 |
+| **1년 연간 플랜 (`1YR`)** | **1** 대 | **1년 (365일)** | **HK$2,000 / 년** | 합리적인 연간 예산 및 빠른 도입 |
+| **단일 서버 영구판 (`PRO1`)** | **1** 대 | **영구 (Lifetime)** | **HK$10,000** | 단일 서버 영구 소장 (추가 비용 없음) |
+| **3대 서버 영구판 (`PRO3`)** | **3** 대 | **영구 (Lifetime)** | **HK$15,000** | 다중 클라우드 VPS 및 운영/백업 서버 |
+| **기업용 10대 영구판 (`ENTP`)** | **10** 대 | **영구 (Lifetime)** | **HK$26,800** | 기업 IT 부서 및 시스템 통합업체 |
 
+### 🔑 구매 · 인증 및 서버 이전 방법
+1. **다운로드 및 실행**: 해당 에디션을 다운로드하여 관리자 권한으로 실행합니다(30일 전체 기능 무료 체험).
+2. **요금제 선택 및 QR 결제**: 상단의 **「★ 라이선스 인증」**을 클릭하고 `1YR`, `PRO1`, `PRO3` 또는 `ENTP`를 선택한 후 내장된 **PayMe** 또는 **AlipayHK** QR 코드로 결제합니다(클릭 시 확대 가능).
+3. **머신 ID 및 결제 캡처 전송**: 앱 내 **「● WhatsApp 전송」**(`+852 9860 0473`) 또는 **「✉ 이메일 신청」**(`kelvin.popsoft@gmail.com`)을 통해 머신 ID(`FW2-XXXX-XXXX`)와 결제 내역 캡처를 보내주세요.
+4. **라이선스 키 입력 및 활성화**: 발급받은 `FWG3-1YR-...` 또는 `FWG2-...` 키를 입력하여 정품 인증을 완료합니다.
+5. **서버 교체 시 라이선스 이전**: 기존 서버에서 **「🔄 라이선스 해제 및 이전」**을 클릭하면 기존 PC 인증이 해제되고 `DEACT-...` 해제 증명서가 복사됩니다. 새 서버의 머신 ID와 함께 보내주시면 무료로 새 키를 발급해 드립니다.
 
-기능 모듈	상세 설명
-🤖 AI 탐지 능동 트랩 및 DNS 오차단 보호	위험 포트(22, 23, 445, 1433, 3306, 6379, 11434 등)를 스캔하는 외부 IP를 첫 탐지 즉시 영구 차단합니다. 동일 /24 서브넷에서 2개 이상의 공격이 감지되면 /24 대역 전체를 자동 차단합니다(DNS 서버 및 관리자 화이트리스트 보호 기능 내장). 3초 주기 ● LIVE 실시간 감시 표시등과 작동 구조도를 지원합니다.
-🔍 심층 보안 감사 및 고급 방어 확장	SQL Server xp_cmdshell 차단, 숨겨진 로컬 관리자, 최근 7일간의 의심 예약 작업, ProgramData/Public 내 비표준 원격 도구(AnyDesk/TeamViewer), 시작 프로그램 및 445 포트 노출을 원클릭 점검합니다. 허용 계정 목록, 차단 후 실행 명령(###IP###), **사용자 지정 로그 스캔(<HOST>)**을 지원합니다.
-🌍 국가별 Geo-IP 화이트리스트	선택한 ISO 국가 코드(KR,JP,HK,TW,CN,SG,US 등)의 최신 IPv4 CIDR 대역을 APNIC에서 자동 동기화하여 500개 단위로 일괄 적용합니다.
-🔄 유동 공인 IP 자동 동기화	공인 IP 변경을 자동 감지하여 방화벽 화이트리스트를 재구성하므로 인터넷 재연결 후에도 접속이 차단되지 않습니다.
-📱 모바일 QR 코드 원격 웹 관리	관리자 IP 및 LAN/VPN 내부망에서만 접근 가능한 경량 웹 대시보드를 내장(플래그십 에디션)했습니다.
-👓 5개 국어 지원 및 설정 자동 저장	한국어 · 日本語 · English · 繁體中文 · 简体中文 즉시 전환 및 선택한 언어 설정을 자동으로 저장합니다.
-
-✨ 핵심 기능匯出到試算表
-
-💎 라이선스 요금제 (HKD)
-
-
-라이선스 요금제	대수	유효 기간	가격 (HKD)	추천 대상
-무료 체험 (Free Trial)	1 PC / Server	30일	무료 / HK$0	30일간 모든 Pro 기능 무료 체험
-1년 연간 플랜 (1YR)	1 대	1년 (365일)	HK$2,000 / 년	합리적인 연간 예산 및 빠른 도입
-단일 서버 영구판 (PRO1)	1 대	영구 (Lifetime)	HK$10,000	단일 서버 영구 소장 (추가 비용 없음)
-3대 서버 영구판 (PRO3)	3 대	영구 (Lifetime)	HK$15,000	다중 클라우드 VPS 및 운영/백업 서버
-기업용 10대 영구판 (ENTP)	10 대	영구 (Lifetime)	HK$26,800	기업 IT 부서 및 시스템 통합업체
-
-💎 라이선스 요금제 (HKD)匯出到試算表
-
-🔑 구매 · 인증 및 서버 이전 방법
-
-1. 다운로드 및 실행: 해당 에디션을 다운로드하여 관리자 권한으로 실행합니다(30일 전체 기능 무료 체험).
-2. 요금제 선택 및 QR 결제: 상단의 **「★ 라이선스 인증」**을 클릭하고 1YR, PRO1, PRO3 또는 ENTP를 선택한 후 내장된 PayMe 또는 AlipayHK QR 코드로 결제합니다(클릭 시 확대 가능).
-3. 머신 ID 및 결제 캡처 전송: 앱 내 「● WhatsApp 전송」(+852 9860 0473) 또는 「✉ 이메일 신청」(kelvin.popsoft@gmail.com)을 통해 머신 ID(FW2-XXXX-XXXX)와 결제 내역 캡처를 보내주세요.
-4. 라이선스 키 입력 및 활성화: 발급받은 FWG3-1YR-... 또는 FWG2-... 키를 입력하여 정품 인증을 완료합니다.
-5. 서버 교체 시 라이선스 이전: 기존 서버에서 **「🔄 라이선스 해제 및 이전」**을 클릭하면 기존 PC 인증이 해제되고 DEACT-... 해제 증명서가 복사됩니다. 새 서버의 머신 ID와 함께 보내주시면 무료로 새 키를 발급해 드립니다.
-
-📖 Overview
-
-FirewallGuard Pro is a blazing-fast, lightweight Windows security firewall manager and breach-auditing suite engineered specifically for Windows Server (2012–2025), Cloud VPS, and Home/Office DMZ hosts. It directly controls the Windows Defender Firewall kernel engine to block global port scanners, trap AI reconnaissance bots, restrict web access by country, audit system backdoors, and stop RDP brute-force attacks automatically.
-
-🎯 Which Edition Should You Choose?
-
-Both editions share the exact same Windows Kernel Firewall Engine, AI Probe Trap, DNS & Admin Safe-Guard, Deep Security Audit, 5-Language UI, and License Key System:
-• 🚀 Choose FirewallGuard.exe (Flagship Rust Edition) if you run Cloud VPS, Modern Windows Server (2016–2025), or Home/Office DMZ Hosts:
-	• Ultra-Low Footprint (< 10 MB RAM): Compiled in pure Rust for zero-lag instant startup and near-zero background resource usage.
-	• Mobile Camera QR Web Admin: Scan the on-screen QR code with your phone to auto-login and manage firewall rules or unban IPs remotely on the go.
-	• 5-Minute Dynamic Broadband IP Auto-Sync: Automatically detects ISP dynamic IP changes every 5 minutes and updates your Admin Whitelist—preventing lockouts when your router reconnects.
-	• 1-Click Individual Admin IP Removal: Remove outdated IPs directly from the Admin Whitelist with instant firewall rule updates.
-• 🌐 Choose FirewallGuard_Server2012.exe (Universal Server Edition) if you manage Legacy Enterprise Servers (Windows Server 2012 / 2012 R2) or prefer Large-Print Ergonomics:
-	• Built for Legacy Production Servers: Microsoft has ended support for Server 2012/2012 R2, and 99% of modern security suites fail to install. This standalone binary runs out-of-the-box with zero runtime dependencies to protect ERP, accounting, and SQL servers.
-	• High-Contrast Large UI & Hover Tooltips: Designed with clear large fonts, full-screen responsive dual-pane live logs, and interactive tooltip bubbles on every control.
-
-✨ Key Features
-
-
-Feature	Description
-🤖 AI Probe Trap & DNS Safe-Guard	Configurable decoy trap ports (22, 23, 445, 1433, 3306, 6379, 11434, etc.) for zero-tolerance banning on first probe, automatic /24 subnet escalation with built-in DNS Server & Admin Whitelist Safe-Guard, visual architecture diagram, and a 3-second ● LIVE pulse monitor.
-🔍 Deep Security Audit & Advanced Defense	1-click audit for SQL Server xp_cmdshell hardening, hidden local Administrators, suspicious scheduled tasks, rogue remote tools (AnyDesk/TeamViewer in ProgramData/Public), startup keys, and Port 445 exposure—plus Allowed Accounts Whitelist, Post-Ban Webhook/Command (###IP###), and Custom App Log Scanner (<HOST>).
-🌍 Country / Geo-IP Whitelisting	Automatically fetches the latest IPv4 CIDR blocks from APNIC for your chosen ISO country codes (HK,TW,CN,SG,JP,KR,US, etc.), batching them cleanly into high-performance Windows Firewall rules (500 CIDRs/rule).
-🔄 Dynamic Broadband IP Auto-Sync	Checks your ISP public IP every 5 minutes (Flagship Edition) or via 1-click fetch. Whenever your dynamic broadband IP changes, FirewallGuard automatically updates your Admin Whitelist and reloads firewall rules—preventing lockouts.
-📱 Mobile QR PIN Web Admin	Built-in lightweight web dashboard (Flagship Edition) restricted strictly to Admin IPs and LAN/VPN subnets. Scan the on-screen QR code with your phone camera to auto-login and manage rules or unban IPs on the go.
-👓 Large-Font 5-Language UI & Auto-Save	High-contrast large typography with interactive hover tooltips across all controls, supporting instant switching and persistent preference saving across English, 繁體中文, 简体中文, 日本語, and 한국어.
-
-✨ Key Features匯出到試算表
-
-💎 Pricing & License Tiers
-
-Choose between an affordable 1-Year Annual Plan or One-Time Lifetime Licenses (with hardware fingerprint binding, offline expiry protection, and self-service license transfer):
-
-License Tier	Devices	Duration	Price (HKD)	Best For
-Free Trial	1 PC / Server	30 Days	Free / HK$0	Full Pro features unlocked for 30 days
-Annual Plan (1YR)	1 Windows PC / Server	1 Year (365 Days)	HK$2,000 / yr	Flexible yearly budget & annual renewal
-Personal Lifetime (PRO1)	1 Windows PC / Server	Lifetime	HK$10,000	Single host with zero recurring fees
-Multi-Server Lifetime (PRO3)	3 Windows PCs / Servers	Lifetime	HK$15,000	Production + Staging + Backup servers
-Enterprise Lifetime (ENTP)	10 Windows PCs / Servers	Lifetime	HK$26,800	Corporate IT departments & system integrators
-
-💎 Pricing & License Tiers匯出到試算表
-
-🔑 How to Purchase, Activate & Transfer
-
-1. Download & Run: Download FirewallGuard.exe or FirewallGuard_Server2012.exe and double-click to launch with Admin rights. Enjoy 30 days of full-featured free trial.
-2. Select Tier & Scan QR: Click ★ Activate License in the top bar, choose 1YR, PRO1, PRO3, or ENTP, and scan the built-in PayMe or AlipayHK QR code (click image to zoom; note your Machine ID and save the payment screenshot).
-3. Send Machine ID & Screenshot: Click ● WhatsApp Receipt (+852 9860 0473) or ✉ Email Request (kelvin.popsoft@gmail.com) inside the app to send your selected plan, expiry date, Hardware Machine ID(s) (FW2-XXXX-XXXX), and payment screenshot.
-4. Activate Access: Paste your FWG3-1YR-... or FWG2-... license key(s) into the activation box to unlock your license.
-5. Hardware Migration: To move an active license to a new server, click 🔄 Deactivate & Transfer on the old PC to deactivate it and copy your signed Deactivation Receipt (DEACT-...), then send it with your new Machine ID via WhatsApp or Email for a free replacement key.
-
-💻 System Requirements
-
-• Flagship Rust Edition (FirewallGuard.exe): Windows 10, Windows 11, Windows Server 2016 / 2019 / 2022 / 2025 (64-bit)
-• Universal Server Edition (FirewallGuard_Server2012.exe): Windows Server 2012 / 2012 R2, Server 2016 / 2019 / 2022 / 2025, Windows 10 / 11 (64-bit)
-• Permissions: Administrator privileges required to manage Windows Defender Firewall rules (built-in UAC prompt).
-
-📬 Support & Contact
-
-• WhatsApp: +852 9860 0473
-• Email: kelvin.popsoft@gmail.com
-• Developer: PopSoft Studio
+</details>
