@@ -1,10 +1,10 @@
 <div align="center">
 
 # 🛡 FirewallGuard Pro
-**Lightweight Geo-IP, AI Probe Trap & Anti-Bruteforce Windows Security Firewall Manager**  
-**Windows 伺服器地區白名單、AI 探測主動誘捕與防暴力破解智能防火牆**  
-**Windows サーバー地域ホワイトリスト・AIプローブトラップ・総当たり攻撃防御ファイアウォール**  
-**Windows 서버 국가별 화이트리스트 · AI 탐지 트랩 · 무차별 대입 공격 방어 스마트 방화벽**
+**Lightweight Geo-IP, AI Probe Trap, Deep Breach Audit & Anti-Bruteforce Windows Security Firewall Manager**  
+**Windows 伺服器地區白名單、AI 探測主動誘捕、深度入侵安全審計與防暴力破解智能防火牆**  
+**Windows サーバー地域ホワイトリスト・AIプローブトラップ・詳細侵入監査・総当たり攻撃防御ファイアウォール**  
+**Windows 서버 국가별 화이트리스트 · AI 탐지 트랩 · 심층 보안 감사 · 무차별 대입 공격 방어 스마트 방화벽**
 
 [![Platform](https://shields.io)](https://github.com)
 [![Languages](https://shields.io)](https://github.com)
@@ -26,10 +26,10 @@
 
 ## 📖 Overview / 產品簡介 / 製品概要 / 제품 개요
 
-* **English:** **FirewallGuard Pro** is a blazing-fast, lightweight Windows security firewall manager engineered specifically for **Windows Server (2012–2025)**, **Cloud VPS**, and **Home/Office DMZ hosts**. It directly controls the Windows Defender Firewall kernel engine to block global port scanners, trap AI reconnaissance bots, restrict web access by country, and stop RDP brute-force attacks automatically.
-* **繁體中文 / 简体中文：** **FirewallGuard Pro** 是一款專為 **Windows Server (2012–2025)**、**雲端 VPS** 及 **家用/公司 DMZ 主機** 打造的原生單一執行檔安全防護工具。直接調用 Windows 原生防火牆底層引擎，一鍵阻擋全球惡意掃描、主動誘捕 AI 探測機器人並防範 RDP 暴力破解。
-* **日本語：** **FirewallGuard Pro** は、**Windows Server (2012–2025)**、**クラウドVPS**、および **オフィス/自宅のDMZサーバー** 向けに設計された超軽量・高速なセキュリティファイアウォール管理ツールです。Windows Defender ファイアウォールのカーネルエンジンを直接制御し、世界中のポートスキャナーやAI偵察ボットを自動遮断し、国別アクセス制限およびRDP総当たり攻撃の自動防御を実現します。
-* **한국어：** **FirewallGuard Pro**는 **Windows Server (2012–2025)**, **클라우드 VPS** 및 **사무실/가정용 DMZ 호스트**를 위해 설계된 초경량 초고속 Windows 보안 방화벽 관리 프로그램입니다. Windows Defender 방화벽 커널 엔진을 직접 제어하여 전 세계 포트 스캐너와 AI 정찰 봇을 능동적으로 유인·차단하고, 국가별 웹 접근 제한 및 RDP 무차별 대입 공격을 자동으로 방어합니다.
+* **English:** **FirewallGuard Pro** is a blazing-fast, lightweight Windows security firewall manager and breach-auditing suite engineered specifically for **Windows Server (2012–2025)**, **Cloud VPS**, and **Home/Office DMZ hosts**. It directly controls the Windows Defender Firewall kernel engine to block global port scanners, trap AI reconnaissance bots, restrict web access by country, audit system backdoors, and stop RDP brute-force attacks automatically.
+* **繁體中文 / 简体中文：** **FirewallGuard Pro** 是一款專為 **Windows Server (2012–2025)**、**雲端 VPS** 及 **家用/公司 DMZ 主機** 打造的原生單一執行檔安全防護與深度審計工具。直接調用 Windows 原生防火牆底層引擎，一鍵阻擋全球惡意掃描、主動誘捕 AI 探測機器人、排查系統入侵後門並防範 RDP 暴力破解。
+* **日本語：** **FirewallGuard Pro** は、**Windows Server (2012–2025)**、**クラウドVPS**、および **オフィス/自宅のDMZサーバー** 向けに設計された超軽量・高速なセキュリティファイアウォール管理＆詳細侵入監査ツールです。Windows Defender ファイアウォールのカーネルエンジンを直接制御し、世界中のポートスキャナーやAI偵察ボットを自動遮断し、国別アクセス制限およびRDP総当たり攻撃の自動防御を実現します。
+* **한국어：** **FirewallGuard Pro**는 **Windows Server (2012–2025)**, **클라우드 VPS** 및 **사무실/가정용 DMZ 호스트**를 위해 설계된 초경량 초고속 Windows 보안 방화벽 관리 및 심층 침해 감사 프로그램입니다. Windows Defender 방화벽 커널 엔진을 직접 제어하여 전 세계 포트 스캐너와 AI 정찰 봇을 능동적으로 유인·차단하고, 국가별 웹 접근 제한 및 RDP 무차별 대입 공격을 자동으로 방어합니다.
 
 ---
 
@@ -37,9 +37,9 @@
 
 | Feature / 功能模組 / 機能 / 기능 | Description / 詳細說明 / 説明 / 설명 |
 | :--- | :--- |
-| **🤖 AI Probe Trap & Live Auto-Defense**<br>AI 探測主動誘捕與實時呼吸燈監控<br>AIトラップ & リアルタイム監視<br>AI 탐지 능동 트랩 및 실시간 감시 | * **EN:** Configurable decoy trap ports (`22, 23, 445, 1433, 3306, 6379, 11434`, etc.) for zero-tolerance banning on first probe, automatic `/24` subnet escalation against rotating AI cloud botnets, built-in visual architecture diagram, and a **3-second `● LIVE` pulse monitor** with local-time firewall DROP logs.<br>* **繁/简：** 支援自訂高危誘捕連接埠（外部 IP 觸碰即刻永久封鎖），針對 AI 雲端殭屍網路自動升級封鎖整個 `/24` 網段，內建視覺化運作架構圖解及 **3 秒 `● LIVE` 實時呼吸指示燈** 監控防火牆攔截記錄。<br>* **JP:** おとりポート (`22, 23, 445, 1433, 3306, 6379, 11434` 等) へのアクセスを検知した外部IPを即座に永久遮断。同一 `/24` サブネットから複数攻撃を検知した場合はサブネット全体を自動遮断し、**3秒ごとの `● LIVE` リアルタイム監視** で遮断ログを表示します。<br>* **KR:** 위험 포트(`22, 23, 445, 1433, 3306, 6379, 11434` 등)를 스캔하는 외부 IP를 첫 탐지 즉시 영구 차단하며, 동일 `/24` 서브넷에서 2개 이상의 공격이 감지되면 `/24` 대역 전체를 자동 차단하고 **3초 주기 `● LIVE` 실시간 감시 표시등**으로 차단 로그를 표시합니다. |
+| **🤖 AI Probe Trap & DNS Safe-Guard**<br>AI 探測主動誘捕與 DNS 防誤封保護<br>AIトラップ & DNS誤遮断保護<br>AI 탐지 트랩 및 DNS 오차단 보호 | * **EN:** Configurable decoy trap ports (`22, 23, 445, 1433, 3306, 6379, 11434`, etc.) for zero-tolerance banning on first probe, automatic `/24` subnet escalation with built-in **DNS Server & Admin Whitelist Safe-Guard**, visual architecture diagram, and a **3-second `● LIVE` pulse monitor**.<br>* **繁/简：** 支援自訂高危誘捕連接埠（外部 IP 觸碰即刻永久封鎖），針對 AI 雲端殭屍網路自動升級封鎖整個 `/24` 網段（**內建 DNS 伺服器與白名單防連坐保護**），內建運作架構圖解及 **3 秒 `● LIVE` 實時呼吸指示燈**。<br>* **JP:** おとりポート (`22, 23, 445, 1433, 3306, 6379, 11434` 等) へのアクセス検知で即座に永久遮断。**DNSサーバー＆ホワイトリスト保護機能付き** の `/24` サブネット自動遮断と **3秒ごとの `● LIVE` リアルタイム監視** を搭載。<br>* **KR:** 위험 포트(`22, 23, 445, 1433, 3306, 6379, 11434` 등) 스캔 감지 즉시 영구 차단. **DNS 서버 및 화이트리스트 보호 기능**이 내장된 `/24` 서브넷 자동 차단과 **3초 주기 `● LIVE` 실시간 감시 표시등**을 제공합니다. |
+| **🔍 Deep Security Audit & Advanced Defense**<br>深度安全審計與進階防禦擴充<br>詳細セキュリティ監査 & 高度防御<br>심층 보안 감사 및 고급 방어 확장 | * **EN:** 1-click audit for SQL Server `xp_cmdshell` hardening, hidden local Administrators, suspicious scheduled tasks, rogue remote tools (`AnyDesk`/`TeamViewer` in `ProgramData`/`Public`), startup keys, and Port `445` exposure—plus **Allowed Accounts Whitelist**, **Post-Ban Webhook/Command (`###IP###`)**, and **Custom App Log Scanner (`<HOST>`)**.<br>* **繁/简：** 一鍵深度審計 SQL Server 高危 `xp_cmdshell`、隱藏本機管理員、異常排程、`ProgramData`/`Public` 潛伏遠控木馬與 `445` 埠曝露，並支援 **安全帳戶白名單**、**封禁後觸發命令 (`###IP###`)** 與 **自訂日誌掃描 (`<HOST>`)**。<br>* **JP:** SQL Server `xp_cmdshell` 無効化、隠し管理者、不審なタスク、不正リモートソフト、ポート `445` 開放を一括監査。**許可アカウント**、**遮断後実行コマンド (`###IP###`)**、**カスタムログスキャン (`<HOST>`)** にも対応。<br>* **KR:** SQL Server `xp_cmdshell` 차단, 숨겨진 관리자, 의심 예약 작업, 비표준 원격 도구 및 `445` 포트 노출을 원클릭 감사하며 **허용 계정 목록**, **차단 후 실행 명령(`###IP###`)**, **사용자 지정 로그 스캔(`<HOST>`)**을 지원합니다. |
 | **🌍 Country / Geo-IP Whitelisting**<br>國家與地區級別精準放行<br>国・地域別ホワイトリスト制限<br>국가별 Geo-IP 화이트리스트 | * **EN:** Automatically fetches the latest IPv4 CIDR blocks from APNIC for your chosen ISO country codes (`HK,TW,CN,SG,JP,KR,US`, etc.), batching them cleanly into high-performance Windows Firewall rules (500 CIDRs/rule).<br>* **繁/简：** 自動從 APNIC 官方資料庫同步最新 IPv4 網段，支援自訂 ISO 國家代碼，自動分批建立高效能規則（每 500 網段一條規則），僅允許指定地區存取您的 Web 服務。<br>* **JP:** 指定したISO国コード（`JP,KR,HK,TW,CN,SG,US` 等）の最新IPv4 CIDRをAPNICから自動取得し、500 CIDR単位でバッチ処理して高速なファイアウォールルールを適用します。<br>* **KR:** 선택한 ISO 국가 코드(`KR,JP,HK,TW,CN,SG,US` 등)의 최신 IPv4 CIDR 대역을 APNIC에서 자동 동기화하여 500개 단위로 일괄 적용함으로써 허용된 국가만 웹 포트에 접근하도록 제한합니다. |
-| **🛡 Brute-Force AutoBan & SQL Audit**<br>智能防暴力破解與 SQL 安全體檢<br>総当たり攻撃自動遮断 & SQL診断<br>무차별 대입 차단 및 SQL 보안 진단 | * **EN:** Continuously monitors Windows Firewall DROP logs & failed RDP logins to ban attackers permanently, plus 1-click SQL Server instance audit to disable high-risk `xp_cmdshell`.<br>* **繁/简：** 實時監控防火牆攔截日誌與登入失敗紀錄，自動永久封鎖惡意 IP，並提供一鍵檢測所有 SQL Server 實例及停用高危 `xp_cmdshell`。<br>* **JP:** ファイアウォール遮断ログとRDPログイン失敗を継続監視して攻撃IPを永久遮断。さらにワンクリックでローカルSQL Serverを診断し、危険な `xp_cmdshell` を無効化します。<br>* **KR:** Windows 방화벽 차단 로그 및 RDP 로그인 실패 기록을 실시간 감시해 공격 IP를 영구 차단하며, 원클릭으로 로컬 SQL Server 인스턴스를 점검하고 위험한 `xp_cmdshell` 기능을 비활성화합니다. |
 | **🔄 Dynamic Broadband IP Auto-Sync**<br>寬頻浮動公網 IP 自動同步 (DMZ 救星)<br>動的グローバルIP自動同期<br>유동 공인 IP 자동 동기화 | * **EN:** Checks your ISP public IP every 5 minutes (Flagship Edition) or via 1-click fetch. Whenever your dynamic broadband IP changes, FirewallGuard automatically updates your Admin Whitelist and reloads firewall rules—preventing lockouts.<br>* **繁/简：** 自動偵測寬頻商派發的最新公網 IP，一旦變動即自動更新白名單並重寫防火牆規則，斷線重連永不鎖死。<br>* **JP:** 5分ごとに現在のグローバルIPを自動確認（フラッグシップ版）し、動的IPが変更された場合は管理者ホワイトリストとルールを自動更新してロックアウトを防ぎます。<br>* **KR:** 5분마다 공인 IP 변경 여부를 자동 확인(플래그십 에디션)하여 유동 IP가 변경되면 관리자 화이트리스트와 방화벽 규칙을 자동으로 업데이트해 원격 접속 잠김을 방지합니다. |
 | **📱 Mobile QR PIN Web Admin**<br>手機相機掃碼遙距管理後台<br>スマホQRコードWeb管理画面<br>모바일 QR 코드 원격 웹 관리 | * **EN:** Built-in lightweight web dashboard (Flagship Edition) restricted strictly to Admin IPs and LAN/VPN subnets. Scan the on-screen QR code with your phone camera to auto-login and manage rules or unban IPs on the go.<br>* **繁/简：** 內建輕量級網頁控制台（僅限管理白名單與 VPN 內網存取），手機相機掃描 QR Code 即可免打字登入管理。<br>* **JP:** 管理者IPおよびLAN/VPN内からのみアクセス可能な軽量Web管理画面を内蔵（フラッグシップ版）。スマホカメラでQRコードを読み取るだけで自動ログインし、外出先からルール管理やIP遮断解除が可能です。<br>* **KR:** 관리자 IP 및 LAN/VPN 내부망에서만 접근 가능한 경량 웹 대시보드를 내장(플래그십 에디션)하여 스마트폰 카메라로 QR 코드를 스캔하면 자동 로그인되어 언제 어디서나 규칙 관리 및 차단 해제가 가능합니다. |
 | **👓 Large-Font 5-Language UI & Auto-Save**<br>清晰大字體、五國語言與自動記憶偏好<br>見やすい大文字・5言語対応・設定自動保存<br>선명한 큰 글씨 · 5개 국어 · 설정 자동 저장 | * **EN:** High-contrast large typography with interactive hover tooltips across all controls, supporting instant switching and persistent preference saving across **English**, **繁體中文**, **简体中文**, **日本語**, and **한국어**.<br>* **繁/简：** 採用高對比大字體介面設計（50+ 友善不費眼力），全介面附帶滑鼠懸停提示氣泡，雙版本皆支援 **繁體中文**、**简体中文**、**English**、**日本語** 與 **한국어** 即時切換並自動記住語言設定。<br>* **JP:** 視認性の高い大きなフォントとツールチップを採用し、**日本語**・**한국어**・**English**・**繁體中文**・**简体中文** の5言語をワンクリックで切り替え、選択言語を自動保存します。<br>* **KR:** 가독성이 뛰어난 큰 글꼴과 마우스 오버 툴팁을 제공하며, **한국어** · **日本語** · **English** · **繁體中文** · **简体中文** 5개 국어 즉시 전환 및 선택한 언어 설정을 자동으로 저장합니다. |
@@ -66,17 +66,15 @@ Choose between an affordable **1-Year Annual Plan** or **One-Time Lifetime Licen
 ## 🔑 How to Purchase, Activate & Transfer / 購買、啟用與換機遷移 / 購入・認証・移行手順 / 구매 · 인증 및 기기 이전 방법
 
 1. **Download & Run / 下載執行 / ダウンロード・実行 / 다운로드 및 실행**  
-   Download [`FirewallGuard.exe`](https://github.com) (Windows 10/11 & Server 2016–2025) or [`FirewallGuard_Server2012.exe`](https://github.com) (Windows Server 2012–2025) and double-click to launch with Admin rights. Enjoy **30 days** of full-featured free trial.
-2. **Select Tier & Scan QR / 選擇方案並掃碼付款 / プラン選択・QR決済 / 요금제 선택 및 QR 결제**  
-   Click **★ Activate License (啟用授權 / ライセンス認証 / 라이선스 인증)** in the top bar, choose `1YR`, `PRO1`, `PRO3`, or `ENTP`, and scan the built-in **PayMe** or **AlipayHK** QR code (click image to zoom; note your Machine ID and save the payment screenshot).
-
+Download FirewallGuard.exe (Windows 10/11 & Server 2016–2025) or FirewallGuard_Server2012.exe (Windows Server 2012–2025) and double-click to launch with Admin rights. Enjoy 30 days of full-featured free trial.
+2. Select Tier & Scan QR / 選擇方案並掃碼付款 / プラン選択・QR決済 / 요금제 선택 및 QR 결제
+Click ★ Activate License (啟用授權 / ライセンス認証 / 라이선스 인증) in the top bar, choose 1YR, PRO1, PRO3, or ENTP, and scan the built-in PayMe or AlipayHK QR code (click image to zoom; note your Machine ID and save the payment screenshot).
 3. Send Machine ID & Screenshot / 發送機器碼與截圖 / マシンID・決済画面送信 / 머신 ID 및 결제 캡처 전송
 Click ● WhatsApp Receipt (+852 9860 0473) or ✉ Email Request (kelvin.popsoft@gmail.com) inside the app to send your selected plan, expiry date, Hardware Machine ID(s) (FW2-XXXX-XXXX), and payment screenshot.
 4. Activate Access / 輸入金鑰解鎖 / キー入力・有効化 / 라이선스 키 입력 및 활성화
 Paste your FWG3-1YR-... or FWG2-... license key(s) into the activation box to unlock your license.
 5. Hardware Migration / 更換主機遷移 / サーバー交換時の移行 / 서버 교체 시 라이선스 이전
 To move an active license to a new server, click 🔄 Deactivate & Transfer (註銷並遷移授權 / ライセンス解除・移行 / 라이선스 해제 및 이전) on the old PC to deactivate it and copy your signed Deactivation Receipt (DEACT-...), then send it with your new Machine ID via WhatsApp or Email for a free replacement key.
-
 
 💻 System Requirements / 系統需求 / 動作環境 / 시스템 요구 사항
 
