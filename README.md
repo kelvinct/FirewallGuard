@@ -2,10 +2,10 @@
 **Enterprise Windows Geo-IP Firewall, AI Probe Trap & Deep Security Auditor**  
 *Developed by PopSoft Studio — Lightweight (<10 MB RAM) · Zero-Dependency · Dual-Engine Architecture*
 
-[![Platform](https://img.shields.io/badge/Platform-Windows%20Server%202012--2025-blue)](https://github.com/popsoft-studio/firewallguard-pro)
-[![Edition](https://img.shields.io/badge/Edition-Dual--Engine-orange)](https://github.com/popsoft-studio/firewallguard-pro)
-[![Version](https://img.shields.io/badge/Version-1.0.1-brightgreen)](https://github.com/popsoft-studio/firewallguard-pro/releases)
-[![Languages](https://img.shields.io/badge/Languages-EN%20%7C%20%E7%B9%81%E4%B8%AD%20%7C%20%E7%AE%80%E4%B8%AD%20%7C%20%E6%97%A5%E6%9C%AC%E8%AA%9E%20%7C%20%ED%95%9C%EA%B5%AD%EC%96%B4-green)](https://github.com/popsoft-studio/firewallguard-pro)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20Server%202012--2025-blue)](https://github.com/kelvinct/FirewallGuard)
+[![Edition](https://img.shields.io/badge/Edition-Dual--Engine-orange)](https://github.com/kelvinct/FirewallGuard)
+[![Version](https://img.shields.io/badge/Version-1.0.1-brightgreen)](https://github.com/kelvinct/FirewallGuard/releases/tag/v1.0.1)
+[![Languages](https://img.shields.io/badge/Languages-EN%20%7C%20%E7%B9%81%E4%B8%AD%20%7C%20%E7%AE%80%E4%B8%AD%20%7C%20%E6%97%A5%E6%9C%AC%E8%AA%9E%20%7C%20%ED%95%9C%EA%B5%AD%EC%96%B4-green)](https://github.com/kelvinct/FirewallGuard)
 [![License](https://img.shields.io/badge/License-Commercial-red)](https://popsoft.gumroad.com/l/bhtju)
 
 [English](#-english) | [繁體中文](#-繁體中文) | [简体中文](#-简体中文) | [日本語](#-日本語) | [한국어](#-한국어) | [Architecture](#-architecture--feature-matrix) | [Installation](#-installation--quick-start) | [Emergency](#-emergency-anti-lockout-command)
@@ -24,12 +24,21 @@ flowchart LR
     GE --> ADMIN["Flagship QR Web Admin<br/>+ 5-min Dynamic IP Sync"]
     ESC --> BAN["FirewallBanList.json"]
     AUDIT --> BAN
+```
+
+| Module | Flagship (`FirewallGuard.exe`) | Universal Server (`FirewallGuard_Server2012.exe`) |
+|---|---|---|
+| Runtime / RAM | Rust · < 10 MB | Zero-dependency native · ~15 MB |
+| OS Support | Windows Server 2016–2025 / Win10–11 | Windows Server 2012 / 2012 R2 – 2025 |
+| APNIC Geo-IP Whitelist | ✅ | ✅ |
+| AI Probe Trap + `/24` Escalation | ✅ | ✅ |
+| Mobile QR Web Admin (`:9090`) | ✅ | — |
+| 5-min Dynamic IP Sync | ✅ | — |
+| Deep Security Audit | ✅ | ✅ |
+| Shared Config & License (`FW2-XXXX-XXXX`) | ✅ | ✅ |
 
 ---
 
-## 📦 Part 2 / 5 — Installation & Quick Start
-
-```markdown
 ## 📦 Installation & Quick Start
 
 ### System Requirements
@@ -42,8 +51,10 @@ flowchart LR
 | Runtime | None — **zero dependencies** (no .NET, no VC++ redistributable) |
 
 ### Installation Steps
-1. **Download** the latest release from [GitHub Releases](https://github.com/popsoft-studio/firewallguard-pro/releases) or [Gumroad](https://popsoft.gumroad.com/l/bhtju).
-2. **Extract** the ZIP to a permanent folder (e.g. `C:\FirewallGuard\`). Do **not** run from a temp/Downloads folder.
+1. **Download** from [GitHub Releases v1.0.1](https://github.com/kelvinct/FirewallGuard/releases/tag/v1.0.1) or [Gumroad](https://popsoft.gumroad.com/l/bhtju):
+   - **Flagship Edition:** [FirewallGuard.exe](https://github.com/kelvinct/FirewallGuard/releases/download/v1.0.1/FirewallGuard.exe) (10.2 MB)
+   - **Universal Server Edition:** [FirewallGuard_Server2012.exe](https://github.com/kelvinct/FirewallGuard/releases/download/v1.0.1/FirewallGuard_Server2012.exe) (4.34 MB)
+2. **Extract** to a permanent folder (e.g. `C:\FirewallGuard\`). Do **not** run from a temp/Downloads folder.
 3. **Right-click → Run as Administrator:**
    - `FirewallGuard.exe` → **Flagship Edition** (Rust, <10 MB RAM, QR Web Admin, dynamic IP sync)
    - `FirewallGuard_Server2012.exe` → **Universal Server Edition** (Server 2012 → 2025, zero-dependency)
@@ -193,4 +204,15 @@ Includes a **30-Day Full-Featured Free Trial** and self-service **Offline Licens
 
 If you ever lock yourself out of Remote Desktop (RDP), open your cloud provider's VNC console or local Administrator Command Prompt and run:
 ```cmd
-netsh advfirewall set allprofiles firewallpolicy allowinbound,allowoutbound	
+netsh advfirewall set allprofiles firewallpolicy allowinbound,allowoutbound
+```
+
+---
+
+## 📜 License & Copyright
+
+© 2025 **PopSoft Studio**. All rights reserved.
+
+**FirewallGuard Pro** is commercial software. Redistribution, resale, reverse engineering, or removal of this attribution is prohibited without prior written permission from PopSoft Studio. License keys are bound to a single hardware fingerprint (`FW2-XXXX-XXXX`) and may be transferred via the official `DEACT-...` offline deactivation flow only.
+
+For licensing inquiries: `kelvin.popsoft@gmail.com`
