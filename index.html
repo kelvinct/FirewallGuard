@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>FirewallGuard — Windows server firewall guard with Anti-AI trap</title>
+<meta name="description" content="FirewallGuard v1.0.3 protects Windows servers: geo-IP whitelist, AI probe trap, 60-second intrusion check, ransomware canary alerts, Telegram notifications and QR web admin. 30-day free trial. PRO1 lifetime US$249 via Polar.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://kelvinct.github.io/FirewallGuard/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FirewallGuard — Windows server firewall guard">
+<meta property="og:description" content="Geo-IP whitelist, Anti-AI probe trap, 60-second check, canary alerts, Telegram, QR admin. 30-day trial. PRO1 US$249 lifetime, 1 PC.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310243e'/%3E%3Cpath d='M32 10l16 6v14c0 11-7 19-16 24C23 49 16 41 16 30V16z' fill='%232cb598'/%3E%3Cpath d='M24 32l6 6 11-12' stroke='%2310243e' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FirewallGuard","applicationCategory":"SecurityApplication","operatingSystem":"Windows 10/11, Windows Server 2012-2025","softwareVersion":"1.0.3","offers":{"@type":"Offer","name":"PRO1 lifetime, 1 PC","price":"249","priceCurrency":"USD","url":"https://buy.polar.sh/polar_cl_NF1V5khD6RxjBS4ebyWcHwndwtEfRo9PAV9WF0ZClHc"}}
+</script>
+<style>
+:root{
+  --bg:#f4f6f9; --surface:#ffffff; --surface2:#eaf0f6; --ink:#14243c; --muted:#52657d;
+  --line:#d5dee9; --navy:#10243e; --navy2:#1b3a5f; --accent:#0e7c66; --accent-ink:#ffffff;
+  --amber-bg:#fdf3e0; --amber-line:#e3b959; --amber-ink:#6b4e12;
+  --radius:14px; --shadow:0 10px 30px rgba(16,36,62,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0c1522;--surface:#132035;--surface2:#182a45;--ink:#e8eef6;--muted:#a7b7ca;
+  --line:#2a3d59;--navy:#0a1a2f;--navy2:#12294a;--accent:#2cb598;--accent-ink:#06231c;
+  --amber-bg:#2c2412;--amber-line:#8a6d2b;--amber-ink:#f0d79a;--shadow:0 10px 30px rgba(0,0,0,.35)}
+}
+:root[data-theme="dark"]{--bg:#0c1522;--surface:#132035;--surface2:#182a45;--ink:#e8eef6;--muted:#a7b7ca;
+  --line:#2a3d59;--navy:#0a1a2f;--navy2:#12294a;--accent:#2cb598;--accent-ink:#06231c;
+  --amber-bg:#2c2412;--amber-line:#8a6d2b;--amber-ink:#f0d79a;--shadow:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.6 system-ui,-apple-system,"Segoe UI","Microsoft JhengHei","Microsoft YaHei","Hiragino Sans","Noto Sans KR",Helvetica,Arial,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2{font-family:"Iowan Old Style",Palatino,Georgia,"Songti TC","Hiragino Mincho ProN",serif;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2rem,5.2vw,3.3rem);font-weight:700}
+h2{font-size:clamp(1.5rem,3.4vw,2.1rem)}
+h3{font-size:1.08rem;margin:0 0 .4em}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:54px 0}
+.lede{font-size:1.12rem;color:var(--muted);max-width:46em}
+.small{font-size:.9rem;color:var(--muted)}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff}
+.bar{display:flex;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.08rem;color:#fff;text-decoration:none;min-height:40px}
+nav.main{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+nav.main a{color:#dbe6f3;text-decoration:none;padding:10px 11px;border-radius:8px;font-size:.95rem;min-height:40px;display:inline-flex;align-items:center}
+nav.main a:hover{background:rgba(255,255,255,.12);color:#fff}
+.lang{display:flex;border:1px solid rgba(255,255,255,.35);border-radius:9px;overflow:hidden;flex-wrap:wrap}
+.lang button{appearance:none;border:0;background:transparent;color:#dbe6f3;padding:9px 10px;
+  font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;min-height:40px;min-width:42px}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--navy)}
+.themebtn{appearance:none;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;
+  border-radius:9px;min-width:42px;min-height:40px;cursor:pointer;font-size:1rem;line-height:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;
+  padding:12px 24px;border-radius:11px;border:1px solid transparent;font:inherit;font-weight:700;
+  text-decoration:none;cursor:pointer;text-align:center}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover{background:var(--surface2)}
+.btn.onnavy{background:#fff;color:var(--navy)}
+.btn.outline-w{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}
+.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 80%);color:#fff;padding:62px 0 54px}
+.hero .lede{color:#c6d5e8}
+.badge{display:inline-block;border:1px solid rgba(255,255,255,.4);border-radius:999px;
+  padding:4px 14px;font-size:.88rem;font-weight:700;color:#c6f0e4;margin-bottom:18px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 12px}
+.hero-note{color:#a9bed6;font-size:.94rem;margin:0}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:38px}
+.trust div{border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:14px 16px;background:rgba(255,255,255,.05)}
+.trust b{display:block;font-size:1.02rem}
+.trust span{color:#b9cadd;font-size:.9rem}
+.diagram{background:var(--navy);border-radius:16px;padding:24px;color:#fff;display:grid;
+  grid-template-columns:1fr 1.35fr 1fr;gap:16px;align-items:center;margin-top:26px}
+.dbox{border:2px solid;border-radius:12px;padding:16px;text-align:center;background:rgba(255,255,255,.04)}
+.dbox b{display:block;margin-bottom:4px}
+.dbox span{font-size:.88rem;color:#b9cadd}
+.d-in{border-color:#38bdf8}.d-allow{border-color:#22c55e}.d-trap{border-color:#f87171}
+.d-threat{border-color:#c084fc}.d-host{border-color:#38bdf8}
+.d-mid{display:grid;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;box-shadow:var(--shadow)}
+.card p{color:var(--muted);margin:0}
+.stepnum{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;
+  border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:800;margin-bottom:12px}
+.icon{width:40px;height:40px;border-radius:10px;background:var(--surface2);display:flex;
+  align-items:center;justify-content:center;margin-bottom:12px;color:var(--accent)}
+.icon svg{width:22px;height:22px}
+.price-card{position:relative}
+.price{font-size:2.4rem;font-weight:800;line-height:1.1;margin:.2em 0}
+.price small{font-size:1rem;color:var(--muted);font-weight:600}
+.card ul{margin:0 0 18px;padding-left:1.2em;color:var(--muted)}
+.card li{margin:.35em 0}
+.card .btn{width:100%}
+.tag{position:absolute;top:18px;right:18px;background:var(--accent);color:var(--accent-ink);
+  border-radius:999px;padding:3px 12px;font-size:.82rem;font-weight:800}
+.honest{background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:var(--radius);padding:24px}
+.honest h2{color:var(--amber-ink)}
+.honest .grid2{margin-top:14px}
+.honest h3{color:var(--amber-ink)}
+.honest p{color:var(--amber-ink);margin:0}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:16px 20px;margin-top:12px}
+summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}
+details p{color:var(--muted);margin:10px 0 2px}
+code{background:var(--surface2);border-radius:6px;padding:1px 6px;font-size:.92em;word-break:break-all}
+footer{background:var(--navy);color:#b9cadd;padding:36px 0 44px;font-size:.94rem}
+footer a{color:#fff}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:14px}
+.foot-links a{min-height:36px;display:inline-flex;align-items:center}
+@media (max-width:860px){
+  .grid3{grid-template-columns:1fr 1fr}
+  .trust{grid-template-columns:1fr 1fr}
+  .diagram{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .grid3,.grid2{grid-template-columns:1fr}
+  nav.main{margin-left:0;order:3;width:100%}
+  .cta-row .btn{flex:1 1 100%}
+  section{padding:40px 0}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="FirewallGuard">
+      <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1b3a5f"/><path d="M32 10l16 6v14c0 11-7 19-16 24C23 49 16 41 16 30V16z" fill="#2cb598"/><path d="M24 32l6 6 11-12" stroke="#10243e" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      FirewallGuard
+    </a>
+    <nav class="main">
+      <a href="#features" data-i18n="nav_features">Features</a>
+      <a href="#how" data-i18n="nav_how">How it works</a>
+      <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
+      <a href="#faq" data-i18n="nav_faq">FAQ</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="zh-Hant">繁中</button>
+      <button type="button" data-lang="zh-Hans">简中</button>
+      <button type="button" data-lang="ja">日本語</button>
+      <button type="button" data-lang="ko">한국어</button>
+      <button type="button" data-lang="de">Deutsch</button>
+      <button type="button" data-lang="es">Español</button>
+    </div>
+    <button type="button" class="themebtn" id="themeBtn" aria-label="Toggle dark mode">◐</button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <span class="badge" data-i18n="hero_badge">v1.0.3 · Windows 10/11 &amp; Server 2012–2025</span>
+      <h1 data-i18n="hero_title">Your Windows server, guarded around the clock</h1>
+      <p class="lede" data-i18n="hero_lede">FirewallGuard turns the built-in Windows Firewall into an automated guard for RDP, web and SQL servers: only your country and your admin IPs get in, AI-driven scanners fall into a trap, and you get a Telegram alert the moment something is wrong. One click to set up — no firewall expertise needed.</p>
+      <div class="cta-row">
+        <a class="btn onnavy" href="https://github.com/kelvinct/FirewallGuard/releases/tag/v1.0.3" data-i18n="cta_trial">Download 30-day free trial</a>
+        <a class="btn outline-w" href="https://buy.polar.sh/polar_cl_NF1V5khD6RxjBS4ebyWcHwndwtEfRo9PAV9WF0ZClHc" data-i18n="cta_buy">Buy PRO1 — US$249 lifetime</a>
+      </div>
+      <p class="hero-note" data-i18n="hero_note">Full features during the trial. One licence, one PC, no subscription. Checkout and licence key by Polar.</p>
+      <div class="trust">
+        <div><b data-i18n="trust1_t">Server 2012–2025</b><span data-i18n="trust1_d">Flagship edition plus a dedicated Server 2012 / 2012 R2 edition</span></div>
+        <div><b data-i18n="trust2_t">24/7 background service</b><span data-i18n="trust2_d">Keeps guarding before anyone logs in</span></div>
+        <div><b data-i18n="trust3_t">5 app languages</b><span data-i18n="trust3_d">English, 繁體中文， 简体中文， 日本語， 한국어 — plus dark mode</span></div>
+        <div><b data-i18n="trust4_t">One-click setup</b><span data-i18n="trust4_d">Adds your IP first, then applies the rules — you cannot lock yourself out by following the steps</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="how">
+    <div class="wrap">
+      <h2 data-i18n="how_title">How it works</h2>
+      <p class="lede" data-i18n="how_lede">Three layers sit in front of your server, all enforced by standard Windows Firewall rules that FirewallGuard creates and maintains for you.</p>
+      <div class="diagram" aria-hidden="true">
+        <div class="dbox d-in"><b data-i18n="diag_in">Inbound traffic</b><span data-i18n="diag_in_d">Web 80/443 · RDP · probes</span></div>
+        <div class="d-mid">
+          <div class="dbox d-allow"><b data-i18n="diag_allow">1 · Geo-IP &amp; admin whitelist</b><span data-i18n="diag_allow_d">Your countries + admin IPs + LAN/VPN</span></div>
+          <div class="dbox d-trap"><b data-i18n="diag_trap">2 · AI probe trap &amp; AutoBan</b><span data-i18n="diag_trap_d">Decoy ports 22, 445, 3306, 11434…</span></div>
+          <div class="dbox d-threat"><b data-i18n="diag_threat">3 · Threat intel &amp; RDP schedule</b><span data-i18n="diag_threat_d">Spamhaus DROP + office-hours lock</span></div>
+        </div>
+        <div class="dbox d-host"><b data-i18n="diag_host">Protected Windows host</b><span data-i18n="diag_host_d">Windows Firewall rules (Safe_*)</span></div>
+      </div>
+      <div class="grid3">
+        <div class="card"><span class="stepnum">1</span><h3 data-i18n="step1_t">Add yourself first</h3><p data-i18n="step1_d">One click adds your current public IP to the admin whitelist. A dynamic broadband IP is re-synced every 5 minutes, so you stay reachable.</p></div>
+        <div class="card"><span class="stepnum">2</span><h3 data-i18n="step2_t">Apply the rules</h3><p data-i18n="step2_d">Pick the countries that may reach your web ports. RDP stays limited to admin IPs, optionally only during office hours you set.</p></div>
+        <div class="card"><span class="stepnum">3</span><h3 data-i18n="step3_t">Let the service watch</h3><p data-i18n="step3_d">Install the 24/7 service once. Probe traps, Anti-AI scoring, IP sync and alerts keep running even when the window is closed.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" style="background:var(--surface2)">
+    <div class="wrap">
+      <h2 data-i18n="feat_title">Features</h2>
+      <p class="lede" data-i18n="feat_lede">Built for small teams and solo admins who run a real Windows server but do not have a security department.</p>
+      <div class="grid3">
+        <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4M8 14h.01M16 14h.01M9 17h6"/></svg></div><h3 data-i18n="f1_t">Anti-AI defence</h3><p data-i18n="f1_d">Attackers now scan with AI at machine speed, rotating IPs to dodge lockouts. FirewallGuard scores behaviour — one IP trying many accounts, one account from many IPs, rapid-fire failures — and bans on score, not just on a single IP. A fake Ollama service on port 11434 feeds probing AIs junk data and slows them down; canary accounts that no human uses trigger an instant alert.</p></div>
+        <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><h3 data-i18n="f2_t">60-second intrusion check</h3><p data-i18n="f2_d">One button answers “has this machine already been broken into?”: unknown admin accounts, remote-control trojans, suspicious scheduled tasks, exposed SMB 445 and SQL Server xp_cmdshell — checked and explained in plain language.</p></div>
+        <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M12 8v5M12 16.5h.01"/></svg></div><h3 data-i18n="f3_t">Ransomware canary — alert only</h3><p data-i18n="f3_d">Decoy files are planted in folders you choose. If ransomware encrypts, renames or deletes one, you are alerted within seconds. It deliberately does not auto-lock your shares, so a false alarm can never shut down the whole office.</p></div>
+        <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 3L11 14M22 3l-7 19-4-8-8-4z"/></svg></div><h3 data-i18n="f4_t">Telegram alerts</h3><p data-i18n="f4_d">IP bans, intrusion warnings and canary hits go straight to your phone via your own Telegram bot, rate-limited so you are not flooded. A step-by-step guide in the app walks first-time Telegram users through setup.</p></div>
+        <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM21 21h.01M17 21h.01M21 17h.01"/></svg></div><h3 data-i18n="f5_t">QR web admin</h3><p data-i18n="f5_d">Scan a QR code with your phone to open the built-in admin page — no typing IPs or passwords. It only accepts LAN, VPN and admin-whitelisted addresses, and resetting the PIN instantly invalidates old QR codes.</p></div>
+        <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></div><h3 data-i18n="f6_t">Open API</h3><p data-i18n="f6_d">A documented local API lets your own scripts and tools read status and manage bans, so FirewallGuard fits into the automation you already run instead of replacing it.</p></div>
+        <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></div><h3 data-i18n="f7_t">Geo-IP whitelist &amp; RDP schedule</h3><p data-i18n="f7_d">Country IP ranges from APNIC are downloaded and turned into batched firewall rules automatically. Remote Desktop can be locked outside the office hours and weekdays you choose.</p></div>
+        <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6"/></svg></div><h3 data-i18n="f8_t">Decoy ports &amp; /24 AutoBan</h3><p data-i18n="f8_d">Touch a decoy port such as SSH 22, SMB 445 or MySQL 3306 and the source IP is banned permanently, before it ever reaches your real services. Two attackers from the same /24 segment ban the whole segment — your admin whitelist is always excluded.</p></div>
+        <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 13A8.5 8.5 0 1111 3.5a7 7 0 009 9.5z"/></svg></div><h3 data-i18n="f9_t">Made for beginners</h3><p data-i18n="f9_d">Plain-language status instead of raw codes, grouped rule summaries instead of walls of CIDRs, hints on every control, five interface languages and a dark mode. Advanced details stay folded away until you ask for them.</p></div>
+      </div>
+
+      <div class="grid2">
+        <div class="card"><h3 data-i18n="ed1_t">Flagship edition</h3><p data-i18n="ed1_d">For Windows 10/11 and Windows Server 2016–2025. The full feature set, including Anti-AI scoring, the fake AI trap and dark mode.</p></div>
+        <div class="card"><h3 data-i18n="ed2_t">Server 2012 edition</h3><p data-i18n="ed2_d">A separate build for Windows Server 2012 and 2012 R2, which many small offices still run. Same licence key, same settings file — activate whichever edition your server needs.</p></div>
+      </div>
+      <p class="small" style="margin-top:14px" data-i18n="ed_note">Both editions are in the same GitHub release. The app interface speaks five languages; this website adds Deutsch and Español.</p>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2 data-i18n="price_title">Pricing</h2>
+      <p class="lede" data-i18n="price_lede">Try everything free for 30 days. If it earns its place on your server, one payment keeps it there for life.</p>
+      <div class="grid2">
+        <div class="card price-card">
+          <h3 data-i18n="trial_t">30-day free trial</h3>
+          <div class="price">US$0</div>
+          <ul>
+            <li data-i18n="trial_li1">All features unlocked</li>
+            <li data-i18n="trial_li2">Both editions included</li>
+            <li data-i18n="trial_li3">No account, no card</li>
+          </ul>
+          <a class="btn ghost" href="https://github.com/kelvinct/FirewallGuard/releases/tag/v1.0.3" data-i18n="trial_btn">Download from GitHub Releases</a>
+        </div>
+        <div class="card price-card">
+          <span class="tag">PRO1</span>
+          <h3 data-i18n="pro_t">PRO1 — lifetime, 1 PC</h3>
+          <div class="price">US$249 <small data-i18n="pro_price_note">one-time</small></div>
+          <ul>
+            <li data-i18n="pro_li1">Lifetime licence for one PC — no subscription, no renewal</li>
+            <li data-i18n="pro_li2">Works in both the flagship and Server 2012 editions</li>
+            <li data-i18n="pro_li3">Licence transfer supported when you replace the machine</li>
+            <li data-i18n="pro_li4">Secure checkout and instant licence key via Polar</li>
+          </ul>
+          <a class="btn primary" href="https://buy.polar.sh/polar_cl_NF1V5khD6RxjBS4ebyWcHwndwtEfRo9PAV9WF0ZClHc" data-i18n="pro_btn">Buy PRO1 on Polar</a>
+        </div>
+      </div>
+      <p class="small" style="margin-top:14px" data-i18n="price_note">Prices in US dollars. Taxes may be added by Polar depending on your country. Paste the licence key into the app to activate — the same PC can reinstall without using another activation.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="honest">
+        <h2 data-i18n="honest_title">Straight answers, before you download</h2>
+        <div class="grid2">
+          <div><h3 data-i18n="h1_t">The program is not code-signed yet</h3><p data-i18n="h1_d">Windows SmartScreen will show an “unknown publisher” warning on first run. That is expected for now. Only download from the official GitHub release linked on this page, and never from a mirror or a message attachment.</p></div>
+          <div><h3 data-i18n="h2_t">No kernel driver, no exaggeration</h3><p data-i18n="h2_d">FirewallGuard does not install a kernel driver. It creates and maintains standard Windows Firewall rules (named Safe_*) and watches the logs — you can inspect, disable or remove every rule yourself in Windows Firewall.</p></div>
+          <div><h3 data-i18n="h3_t">Post-quantum: roadmap, not a feature</h3><p data-i18n="h3_d">Licence signatures use Ed25519 today. Post-quantum readiness is on the roadmap; it is not supported in v1.0.3 and we will not claim otherwise until it ships.</p></div>
+          <div><h3 data-i18n="h4_t">A guard, not an antivirus</h3><p data-i18n="h4_d">FirewallGuard controls who can reach your server and warns you fast. Keep your antivirus, Windows updates and backups in place — the canary alerts you, it does not restore files.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <h2 data-i18n="faq_title">Frequently asked questions</h2>
+      <details><summary data-i18n="q1">Will I lock myself out of my own server?</summary><p data-i18n="a1">Follow the order in the app: add your own IP to the admin whitelist first, then apply rules. Your broadband IP is re-synced every 5 minutes. If anything still goes wrong, run the emergency recovery shown in the app help from the server console — it removes the Safe_* rules and restores the default firewall policy.</p></details>
+      <details><summary data-i18n="q2">Windows says “unknown publisher”. Is it safe?</summary><p data-i18n="a2">The executable is not code-signed yet, so SmartScreen warns about every new indie program this way. Download only from the official GitHub release on this page. Signing is planned once sales cover the certificate cost; until then we would rather tell you plainly than hide it.</p></details>
+      <details><summary data-i18n="q3">Which edition do I download?</summary><p data-i18n="a3">Windows 10/11 or Server 2016–2025: the flagship FirewallGuard.exe. Windows Server 2012 or 2012 R2: FirewallGuard_Server2012.exe, and keep its assets folder next to the executable. One PRO1 key activates either edition.</p></details>
+      <details><summary data-i18n="q4">What happens after the 30-day trial?</summary><p data-i18n="a4">Buy PRO1 on Polar, paste the licence key into the app, and it becomes a lifetime licence for that PC. Your rules, whitelist and settings stay exactly as they are — nothing to reinstall or reconfigure.</p></details>
+      <details><summary data-i18n="q5">Can I move the licence to a new server?</summary><p data-i18n="a5">Yes. Deactivate on the old machine to get a transfer certificate, then activate on the new one. If the old machine is dead, contact support through the GitHub repository and the activation can be reset.</p></details>
+      <details><summary data-i18n="q6">Does it replace my antivirus or my backups?</summary><p data-i18n="a6">No. FirewallGuard decides who may knock on the door and shouts when someone tries the windows. Antivirus, patching and tested backups are still your job — the 60-second check helps you spot the gaps.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="https://github.com/kelvinct/FirewallGuard" data-i18n="foot_github">GitHub repository</a>
+      <a href="https://github.com/kelvinct/FirewallGuard/releases/tag/v1.0.3" data-i18n="foot_release">Release v1.0.3 download</a>
+      <a href="https://buy.polar.sh/polar_cl_NF1V5khD6RxjBS4ebyWcHwndwtEfRo9PAV9WF0ZClHc" data-i18n="foot_buy">Buy PRO1 on Polar</a>
+    </div>
+    <p data-i18n="foot_note">FirewallGuard by PopSoft Studio. Windows is a trademark of Microsoft. Telegram is a trademark of Telegram Messenger Inc. This product is not affiliated with Microsoft or Telegram.</p>
+  </div>
+</footer>
+
+<script>
+var I18N = {
+"en": {
+meta_title:"FirewallGuard — Windows server firewall guard with Anti-AI trap",
+nav_features:"Features",nav_how:"How it works",nav_pricing:"Pricing",nav_faq:"FAQ",
+hero_badge:"v1.0.3 · Windows 10/11 & Server 2012–2025",
+hero_title:"Your Windows server, guarded around the clock",
+hero_lede:"FirewallGuard turns the built-in Windows Firewall into an automated guard for RDP, web and SQL servers: only your country and your admin IPs get in, AI-driven scanners fall into a trap, and you get a Telegram alert the moment something is wrong. One click to set up — no firewall expertise needed.",
+cta_trial:"Download 30-day free trial",cta_buy:"Buy PRO1 — US$249 lifetime",
+hero_note:"Full features during the trial. One licence, one PC, no subscription. Checkout and licence key by Polar.",
+trust1_t:"Server 2012–2025",trust1_d:"Flagship edition plus a dedicated Server 2012 / 2012 R2 edition",
+trust2_t:"24/7 background service",trust2_d:"Keeps guarding before anyone logs in",
+trust3_t:"5 app languages",trust3_d:"English, 繁體中文， 简体中文， 日本語， 한국어 — plus dark mode",
+trust4_t:"One-click setup",trust4_d:"Adds your IP first, then applies the rules — you cannot lock yourself out by following the steps",
+how_title:"How it works",
+how_lede:"Three layers sit in front of your server, all enforced by standard Windows Firewall rules that FirewallGuard creates and maintains for you.",
+diag_in:"Inbound traffic",diag_in_d:"Web 80/443 · RDP · probes",
+diag_allow:"1 · Geo-IP & admin whitelist",diag_allow_d:"Your countries + admin IPs + LAN/VPN",
+diag_trap:"2 · AI probe trap & AutoBan",diag_trap_d:"Decoy ports 22, 445, 3306, 11434…",
+diag_threat:"3 · Threat intel & RDP schedule",diag_threat_d:"Spamhaus DROP + office-hours lock",
+diag_host:"Protected Windows host",diag_host_d:"Windows Firewall rules (Safe_*)",
+step1_t:"Add yourself first",step1_d:"One click adds your current public IP to the admin whitelist. A dynamic broadband IP is re-synced every 5 minutes, so you stay reachable.",
+step2_t:"Apply the rules",step2_d:"Pick the countries that may reach your web ports. RDP stays limited to admin IPs, optionally only during office hours you set.",
+step3_t:"Let the service watch",step3_d:"Install the 24/7 service once. Probe traps, Anti-AI scoring, IP sync and alerts keep running even when the window is closed.",
+feat_title:"Features",
+feat_lede:"Built for small teams and solo admins who run a real Windows server but do not have a security department.",
+f1_t:"Anti-AI defence",f1_d:"Attackers now scan with AI at machine speed, rotating IPs to dodge lockouts. FirewallGuard scores behaviour — one IP trying many accounts, one account from many IPs, rapid-fire failures — and bans on score, not just on a single IP. A fake Ollama service on port 11434 feeds probing AIs junk data and slows them down; canary accounts that no human uses trigger an instant alert.",
+f2_t:"60-second intrusion check",f2_d:"One button answers “has this machine already been broken into?”: unknown admin accounts, remote-control trojans, suspicious scheduled tasks, exposed SMB 445 and SQL Server xp_cmdshell — checked and explained in plain language.",
+f3_t:"Ransomware canary — alert only",f3_d:"Decoy files are planted in folders you choose. If ransomware encrypts, renames or deletes one, you are alerted within seconds. It deliberately does not auto-lock your shares, so a false alarm can never shut down the whole office.",
+f4_t:"Telegram alerts",f4_d:"IP bans, intrusion warnings and canary hits go straight to your phone via your own Telegram bot, rate-limited so you are not flooded. A step-by-step guide in the app walks first-time Telegram users through setup.",
+f5_t:"QR web admin",f5_d:"Scan a QR code with your phone to open the built-in admin page — no typing IPs or passwords. It only accepts LAN, VPN and admin-whitelisted addresses, and resetting the PIN instantly invalidates old QR codes.",
+f6_t:"Open API",f6_d:"A documented local API lets your own scripts and tools read status and manage bans, so FirewallGuard fits into the automation you already run instead of replacing it.",
+f7_t:"Geo-IP whitelist & RDP schedule",f7_d:"Country IP ranges from APNIC are downloaded and turned into batched firewall rules automatically. Remote Desktop can be locked outside the office hours and weekdays you choose.",
+f8_t:"Decoy ports & /24 AutoBan",f8_d:"Touch a decoy port such as SSH 22, SMB 445 or MySQL 3306 and the source IP is banned permanently, before it ever reaches your real services. Two attackers from the same /24 segment ban the whole segment — your admin whitelist is always excluded.",
+f9_t:"Made for beginners",f9_d:"Plain-language status instead of raw codes, grouped rule summaries instead of walls of CIDRs, hints on every control, five interface languages and a dark mode. Advanced details stay folded away until you ask for them.",
+ed1_t:"Flagship edition",ed1_d:"For Windows 10/11 and Windows Server 2016–2025. The full feature set, including Anti-AI scoring, the fake AI trap and dark mode.",
+ed2_t:"Server 2012 edition",ed2_d:"A separate build for Windows Server 2012 and 2012 R2, which many small offices still run. Same licence key, same settings file — activate whichever edition your server needs.",
+ed_note:"Both editions are in the same GitHub release. The app interface speaks five languages; this website adds Deutsch and Español.",
+price_title:"Pricing",
+price_lede:"Try everything free for 30 days. If it earns its place on your server, one payment keeps it there for life.",
+trial_t:"30-day free trial",trial_li1:"All features unlocked",trial_li2:"Both editions included",trial_li3:"No account, no card",
+trial_btn:"Download from GitHub Releases",
+pro_t:"PRO1 — lifetime, 1 PC",pro_price_note:"one-time",
+pro_li1:"Lifetime licence for one PC — no subscription, no renewal",
+pro_li2:"Works in both the flagship and Server 2012 editions",
+pro_li3:"Licence transfer supported when you replace the machine",
+pro_li4:"Secure checkout and instant licence key via Polar",
+pro_btn:"Buy PRO1 on Polar",
+price_note:"Prices in US dollars. Taxes may be added by Polar depending on your country. Paste the licence key into the app to activate — the same PC can reinstall without using another activation.",
+honest_title:"Straight answers, before you download",
+h1_t:"The program is not code-signed yet",h1_d:"Windows SmartScreen will show an “unknown publisher” warning on first run. That is expected for now. Only download from the official GitHub release linked on this page, and never from a mirror or a message attachment.",
+h2_t:"No kernel driver, no exaggeration",h2_d:"FirewallGuard does not install a kernel driver. It creates and maintains standard Windows Firewall rules (named Safe_*) and watches the logs — you can inspect, disable or remove every rule yourself in Windows Firewall.",
+h3_t:"Post-quantum: roadmap, not a feature",h3_d:"Licence signatures use Ed25519 today. Post-quantum readiness is on the roadmap; it is not supported in v1.0.3 and we will not claim otherwise until it ships.",
+h4_t:"A guard, not an antivirus",h4_d:"FirewallGuard controls who can reach your server and warns you fast. Keep your antivirus, Windows updates and backups in place — the canary alerts you, it does not restore files.",
+faq_title:"Frequently asked questions",
+q1:"Will I lock myself out of my own server?",a1:"Follow the order in the app: add your own IP to the admin whitelist first, then apply rules. Your broadband IP is re-synced every 5 minutes. If anything still goes wrong, run the emergency recovery shown in the app help from the server console — it removes the Safe_* rules and restores the default firewall policy.",
+q2:"Windows says “unknown publisher”. Is it safe?",a2:"The executable is not code-signed yet, so SmartScreen warns about every new indie program this way. Download only from the official GitHub release on this page. Signing is planned once sales cover the certificate cost; until then we would rather tell you plainly than hide it.",
+q3:"Which edition do I download?",a3:"Windows 10/11 or Server 2016–2025: the flagship FirewallGuard.exe. Windows Server 2012 or 2012 R2: FirewallGuard_Server2012.exe, and keep its assets folder next to the executable. One PRO1 key activates either edition.",
+q4:"What happens after the 30-day trial?",a4:"Buy PRO1 on Polar, paste the licence key into the app, and it becomes a lifetime licence for that PC. Your rules, whitelist and settings stay exactly as they are — nothing to reinstall or reconfigure.",
+q5:"Can I move the licence to a new server?",a5:"Yes. Deactivate on the old machine to get a transfer certificate, then activate on the new one. If the old machine is dead, contact support through the GitHub repository and the activation can be reset.",
+q6:"Does it replace my antivirus or my backups?",a6:"No. FirewallGuard decides who may knock on the door and shouts when someone tries the windows. Antivirus, patching and tested backups are still your job — the 60-second check helps you spot the gaps.",
+foot_github:"GitHub repository",foot_release:"Release v1.0.3 download",foot_buy:"Buy PRO1 on Polar",
+foot_note:"FirewallGuard by PopSoft Studio. Windows is a trademark of Microsoft. Telegram is a trademark of Telegram Messenger Inc. This product is not affiliated with Microsoft or Telegram."
+},
+"zh-Hant": {
+meta_title:"FirewallGuard — Windows 伺服器防火牆守衛，附 Anti-AI 誘捕",
+nav_features:"功能",nav_how:"運作方式",nav_pricing:"定價",nav_faq:"常見問題",
+hero_badge:"v1.0.3 · Windows 10/11 及 Server 2012–2025",
+hero_title:"您的 Windows 伺服器，24 小時有人守護",
+hero_lede:"FirewallGuard 將內置的 Windows 防火牆變成自動守衛，保護 RDP、Web 及 SQL 伺服器：只有您指定的國家／地區與管理員 IP 可以進入，AI 驅動的掃描會落入誘捕陷阱，一有異常即以 Telegram 通知您。一鍵完成設定，無需防火牆專業知識。",
+cta_trial:"下載 30 日免費試用",cta_buy:"購買 PRO1 — US$249 永久授權",
+hero_note:"試用期內功能全開。一個授權、一台電腦、無訂閱。結帳與授權碼由 Polar 處理。",
+trust1_t:"Server 2012–2025",trust1_d:"旗艦版，另設 Server 2012 / 2012 R2 專用版",
+trust2_t:"24/7 背景服務",trust2_d:"無人登入時亦持續守護",
+trust3_t:"程式介面五語",trust3_d:"English、繁體中文、简体中文、日本語、한국어，另有深色模式",
+trust4_t:"一鍵設定",trust4_d:"先加入您的 IP，再套用規則 — 照步驟做不會把自己鎖在門外",
+how_title:"運作方式",
+how_lede:"三層防護擋在伺服器前面，全部由 FirewallGuard 為您建立及維護的標準 Windows 防火牆規則執行。",
+diag_in:"入站流量",diag_in_d:"Web 80/443 · RDP · 探測",
+diag_allow:"1 · 地區 IP 與管理員白名單",diag_allow_d:"您指定的國家／地區 + 管理員 IP + 內網/VPN",
+diag_trap:"2 · AI 探測誘捕與 AutoBan",diag_trap_d:"誘餌連接埠 22、445、3306、11434…",
+diag_threat:"3 · 威脅情報與 RDP 時段排程",diag_threat_d:"Spamhaus DROP + 辦公時間外鎖定",
+diag_host:"受保護的 Windows 主機",diag_host_d:"Windows 防火牆規則（Safe_*）",
+step1_t:"先加入自己",step1_d:"一鍵將您目前的公網 IP 加入管理員白名單。浮動寬頻 IP 每 5 分鐘自動同步，確保您隨時連得上。",
+step2_t:"套用規則",step2_d:"選擇哪些國家／地區可以連到您的 Web 連接埠。RDP 只限管理員 IP，亦可只在您設定的辦公時間開放。",
+step3_t:"交給服務看守",step3_d:"安裝一次 24/7 服務即可。探測誘捕、Anti-AI 評分、IP 同步與警報在視窗關閉後照常運作。",
+feat_title:"功能",
+feat_lede:"為沒有保安部門的小型團隊與個人管理員而設 — 真正跑著 Windows 伺服器的人。",
+f1_t:"Anti-AI 防禦",f1_d:"攻擊者如今用 AI 以機器速度掃描，輪換 IP 躲避鎖定。FirewallGuard 以行為評分 — 一個 IP 試多個帳戶、一個帳戶來自多個 IP、機器速度連續失敗 — 夠分即封，不只看單一 IP。11434 連接埠的假 Ollama 服務餵假資料給探測的 AI 並拖慢它；無人使用的金絲雀帳戶一被試即即時警報。",
+f2_t:"60 秒入侵檢查",f2_d:"一個按鈕回答「這台機是否已被入侵？」：異常管理員帳戶、遠端控制木馬、可疑排程、445 埠暴露、SQL Server xp_cmdshell — 逐項檢查並以淺白文字說明。",
+f3_t:"勒索軟件金絲雀 — 只警告",f3_d:"在您選擇的資料夾放置誘餌檔案。勒索軟件一旦加密、改名或刪除，數秒內即通知您。它刻意不會自動鎖定共享資料夾，誤報永遠不會癱瘓全公司。",
+f4_t:"Telegram 通知",f4_d:"封鎖 IP、入侵警告、金絲雀觸發，經您自己的 Telegram bot 直接送到手機，並有限速避免洗版。程式內附逐步指南，未用過 Telegram 也跟得上。",
+f5_t:"QR 網頁管理後台",f5_d:"用手機掃 QR 碼即開內置管理頁面 — 無需輸入 IP 或密碼。只接受內網、VPN 與管理員白名單地址；重設 PIN 後舊 QR 碼即時失效。",
+f6_t:"開放 API",f6_d:"附文件的本機 API 讓您自己的腳本與工具讀取狀態、管理封鎖，配合您現有的自動化，而非取代它。",
+f7_t:"地區 IP 白名單與 RDP 排程",f7_d:"自動下載 APNIC 國家／地區 IP 範圍，分批建立防火牆規則。遠端桌面可在您設定的辦公時間與星期以外自動鎖定。",
+f8_t:"誘餌連接埠與 /24 AutoBan",f8_d:"觸碰 SSH 22、SMB 445、MySQL 3306 等誘餌埠，來源 IP 即永久封鎖，未觸及真實服務已被攔截。同一 /24 網段出現兩個攻擊 IP，整段封鎖 — 管理員白名單永遠除外。",
+f9_t:"為新手而設",f9_d:"淺白狀態文字代替原始代碼，分組規則摘要代替滿版 CIDR，每個控件都有提示，五種介面語言加深色模式。進階細節預設摺疊，需要時才展開。",
+ed1_t:"旗艦版",ed1_d:"適用於 Windows 10/11 及 Windows Server 2016–2025。完整功能，包括 Anti-AI 評分、假 AI 誘捕與深色模式。",
+ed2_t:"Server 2012 版",ed2_d:"為仍在不少小辦公室服役的 Windows Server 2012 / 2012 R2 而設的獨立版本。同一授權碼、同一設定檔 — 伺服器需要哪一版就啟用哪一版。",
+ed_note:"兩個版本在同一個 GitHub Release 內。程式介面為五語；本網站另加 Deutsch 與 Español。",
+price_title:"定價",
+price_lede:"免費試用 30 日，功能全開。若它值得留在您的伺服器上，一次付款，永久使用。",
+trial_t:"30 日免費試用",trial_li1:"全部功能解鎖",trial_li2:"包含兩個版本",trial_li3:"無需帳戶、無需信用卡",
+trial_btn:"從 GitHub Releases 下載",
+pro_t:"PRO1 — 永久授權，1 台電腦",pro_price_note:"一次性",
+pro_li1:"一台電腦永久授權 — 無訂閱、無續期",
+pro_li2:"旗艦版與 Server 2012 版均可使用",
+pro_li3:"更換機器時支援授權遷移",
+pro_li4:"經 Polar 安全結帳，即時取得授權碼",
+pro_btn:"在 Polar 購買 PRO1",
+price_note:"價格以美元計。Polar 可能按您所在國家／地區加收稅項。將授權碼貼入程式即可啟用 — 同一台電腦重裝不會多耗一次啟用。",
+honest_title:"下載前，先說清楚",
+h1_t:"程式尚未有程式碼簽署",h1_d:"首次執行時 Windows SmartScreen 會顯示「未知發行者」警告，這是目前的預期情況。請只從本頁連結的官方 GitHub Release 下載，切勿使用鏡像站或訊息附件。",
+h2_t:"無核心驅動，不誇大",h2_d:"FirewallGuard 不安裝核心驅動。它建立及維護標準 Windows 防火牆規則（名為 Safe_*）並監看日誌 — 您可在 Windows 防火牆內自行檢視、停用或刪除每條規則。",
+h3_t:"後量子：路線圖，非現有功能",h3_d:"授權簽署目前使用 Ed25519。後量子就緒在路線圖上；v1.0.3 尚未支援，未推出前我們不會宣稱已支援。",
+h4_t:"守衛，不是防毒軟件",h4_d:"FirewallGuard 控制誰能連到您的伺服器並快速警告。請保留防毒軟件、Windows 更新與備份 — 金絲雀只負責警報，不負責還原檔案。",
+faq_title:"常見問題",
+q1:"會不會把自己鎖在伺服器外？",a1:"照程式內的次序：先把自己的 IP 加入管理員白名單，再套用規則。寬頻 IP 每 5 分鐘自動同步。萬一仍有問題，在伺服器主控台執行程式說明內的緊急復原 — 它會移除 Safe_* 規則並還原預設防火牆政策。",
+q2:"Windows 顯示「未知發行者」，安全嗎？",a2:"執行檔尚未簽署，SmartScreen 對所有新獨立程式都會這樣警告。請只從本頁的官方 GitHub Release 下載。銷售足以承擔證書費用後會安排簽署；在此之前，我們寧可坦白說明。",
+q3:"應該下載哪個版本？",a3:"Windows 10/11 或 Server 2016–2025：旗艦版 FirewallGuard.exe。Windows Server 2012 / 2012 R2：FirewallGuard_Server2012.exe，並將其 assets 資料夾放在執行檔旁邊。一個 PRO1 授權碼可啟用任一版本。",
+q4:"30 日試用後會怎樣？",a4:"在 Polar 購買 PRO1，將授權碼貼入程式，即成為該電腦的永久授權。您的規則、白名單與設定原封不動 — 無需重裝或重新設定。",
+q5:"授權可以搬到新伺服器嗎？",a5:"可以。在舊機註銷取得遷移證書，再在新機啟用。若舊機已損壞，經 GitHub 儲存庫聯絡支援，可重設啟用。",
+q6:"它可以取代防毒軟件或備份嗎？",a6:"不可以。FirewallGuard 決定誰可以敲門，並在有人試窗時大聲警告。防毒、修補與經測試的備份仍是您的工作 — 60 秒檢查可幫您找出缺口。",
+foot_github:"GitHub 儲存庫",foot_release:"下載 Release v1.0.3",foot_buy:"在 Polar 購買 PRO1",
+foot_note:"FirewallGuard 由 PopSoft Studio 開發。Windows 為 Microsoft 的商標。Telegram 為 Telegram Messenger Inc. 的商標。本產品與 Microsoft 或 Telegram 無關。"
+},
+"zh-Hans": {
+meta_title:"FirewallGuard — Windows 服务器防火墙守卫，附 Anti-AI 诱捕",
+nav_features:"功能",nav_how:"运作方式",nav_pricing:"定价",nav_faq:"常见问题",
+hero_badge:"v1.0.3 · Windows 10/11 及 Server 2012–2025",
+hero_title:"您的 Windows 服务器，24 小时有人守护",
+hero_lede:"FirewallGuard 将内置的 Windows 防火墙变成自动守卫，保护 RDP、Web 及 SQL 服务器：只有您指定的国家／地区与管理员 IP 可以进入，AI 驱动的扫描会落入诱捕陷阱，一有异常即以 Telegram 通知您。一键完成设置，无需防火墙专业知识。",
+cta_trial:"下载 30 日免费试用",cta_buy:"购买 PRO1 — US$249 永久授权",
+hero_note:"试用期内功能全开。一个授权、一台电脑、无订阅。结账与授权码由 Polar 处理。",
+trust1_t:"Server 2012–2025",trust1_d:"旗舰版，另设 Server 2012 / 2012 R2 专用版",
+trust2_t:"24/7 后台服务",trust2_d:"无人登录时亦持续守护",
+trust3_t:"程序界面五语",trust3_d:"English、繁體中文、简体中文、日本語、한국어，另有深色模式",
+trust4_t:"一键设置",trust4_d:"先加入您的 IP，再套用规则 — 照步骤做不会把自己锁在门外",
+how_title:"运作方式",
+how_lede:"三层防护挡在服务器前面，全部由 FirewallGuard 为您建立及维护的标准 Windows 防火墙规则执行。",
+diag_in:"入站流量",diag_in_d:"Web 80/443 · RDP · 探测",
+diag_allow:"1 · 地区 IP 与管理员白名单",diag_allow_d:"您指定的国家／地区 + 管理员 IP + 内网/VPN",
+diag_trap:"2 · AI 探测诱捕与 AutoBan",diag_trap_d:"诱饵端口 22、445、3306、11434…",
+diag_threat:"3 · 威胁情报与 RDP 时段排程",diag_threat_d:"Spamhaus DROP + 办公时间外锁定",
+diag_host:"受保护的 Windows 主机",diag_host_d:"Windows 防火墙规则（Safe_*）",
+step1_t:"先加入自己",step1_d:"一键将您目前的公网 IP 加入管理员白名单。浮动宽带 IP 每 5 分钟自动同步，确保您随时连得上。",
+step2_t:"套用规则",step2_d:"选择哪些国家／地区可以连到您的 Web 端口。RDP 只限管理员 IP，亦可只在您设定的办公时间开放。",
+step3_t:"交给服务看守",step3_d:"安装一次 24/7 服务即可。探测诱捕、Anti-AI 评分、IP 同步与警报在窗口关闭后照常运作。",
+feat_title:"功能",
+feat_lede:"为没有安全部门的小型团队与个人管理员而设 — 真正跑着 Windows 服务器的人。",
+f1_t:"Anti-AI 防御",f1_d:"攻击者如今用 AI 以机器速度扫描，轮换 IP 躲避锁定。FirewallGuard 以行为评分 — 一个 IP 试多个账户、一个账户来自多个 IP、机器速度连续失败 — 够分即封，不只看单一 IP。11434 端口的假 Ollama 服务喂假数据给探测的 AI 并拖慢它；无人使用的金丝雀账户一被试即即时警报。",
+f2_t:"60 秒入侵检查",f2_d:"一个按钮回答「这台机是否已被入侵？」：异常管理员账户、远程控制木马、可疑排程、445 端口暴露、SQL Server xp_cmdshell — 逐项检查并以浅白文字说明。",
+f3_t:"勒索软件金丝雀 — 只警告",f3_d:"在您选择的文件夹放置诱饵文件。勒索软件一旦加密、改名或删除，数秒内即通知您。它刻意不会自动锁定共享文件夹，误报永远不会瘫痪全公司。",
+f4_t:"Telegram 通知",f4_d:"封锁 IP、入侵警告、金丝雀触发，经您自己的 Telegram bot 直接送到手机，并有限速避免刷屏。程序内附逐步指南，未用过 Telegram 也跟得上。",
+f5_t:"QR 网页管理后台",f5_d:"用手机扫 QR 码即开内置管理页面 — 无需输入 IP 或密码。只接受内网、VPN 与管理员白名单地址；重设 PIN 后旧 QR 码即时失效。",
+f6_t:"开放 API",f6_d:"附文档的本地 API 让您自己的脚本与工具读取状态、管理封锁，配合您现有的自动化，而非取代它。",
+f7_t:"地区 IP 白名单与 RDP 排程",f7_d:"自动下载 APNIC 国家／地区 IP 范围，分批建立防火墙规则。远程桌面可在您设定的办公时间与星期以外自动锁定。",
+f8_t:"诱饵端口与 /24 AutoBan",f8_d:"触碰 SSH 22、SMB 445、MySQL 3306 等诱饵端口，来源 IP 即永久封锁，未触及真实服务已被拦截。同一 /24 网段出现两个攻击 IP，整段封锁 — 管理员白名单永远除外。",
+f9_t:"为新手而设",f9_d:"浅白状态文字代替原始代码，分组规则摘要代替满版 CIDR，每个控件都有提示，五种界面语言加深色模式。进阶细节默认折叠，需要时才展开。",
+ed1_t:"旗舰版",ed1_d:"适用于 Windows 10/11 及 Windows Server 2016–2025。完整功能，包括 Anti-AI 评分、假 AI 诱捕与深色模式。",
+ed2_t:"Server 2012 版",ed2_d:"为仍在不少小办公室服役的 Windows Server 2012 / 2012 R2 而设的独立版本。同一授权码、同一设置文件 — 服务器需要哪一版就启用哪一版。",
+ed_note:"两个版本在同一个 GitHub Release 内。程序界面为五语；本网站另加 Deutsch 与 Español。",
+price_title:"定价",
+price_lede:"免费试用 30 日，功能全开。若它值得留在您的服务器上，一次付款，永久使用。",
+trial_t:"30 日免费试用",trial_li1:"全部功能解锁",trial_li2:"包含两个版本",trial_li3:"无需账户、无需信用卡",
+trial_btn:"从 GitHub Releases 下载",
+pro_t:"PRO1 — 永久授权，1 台电脑",pro_price_note:"一次性",
+pro_li1:"一台电脑永久授权 — 无订阅、无续期",
+pro_li2:"旗舰版与 Server 2012 版均可使用",
+pro_li3:"更换机器时支持授权迁移",
+pro_li4:"经 Polar 安全结账，即时取得授权码",
+pro_btn:"在 Polar 购买 PRO1",
+price_note:"价格以美元计。Polar 可能按您所在国家／地区加收税项。将授权码贴入程序即可启用 — 同一台电脑重装不会多耗一次启用。",
+honest_title:"下载前，先说清楚",
+h1_t:"程序尚未有代码签名",h1_d:"首次运行时 Windows SmartScreen 会显示「未知发布者」警告，这是目前的预期情况。请只从本页链接的官方 GitHub Release 下载，切勿使用镜像站或消息附件。",
+h2_t:"无核心驱动，不夸大",h2_d:"FirewallGuard 不安装核心驱动。它建立及维护标准 Windows 防火墙规则（名为 Safe_*）并监看日志 — 您可在 Windows 防火墙内自行查看、停用或删除每条规则。",
+h3_t:"后量子：路线图，非现有功能",h3_d:"授权签名目前使用 Ed25519。后量子就绪在路线图上；v1.0.3 尚未支持，未推出前我们不会宣称已支持。",
+h4_t:"守卫，不是防毒软件",h4_d:"FirewallGuard 控制谁能连到您的服务器并快速警告。请保留防毒软件、Windows 更新与备份 — 金丝雀只负责警报，不负责还原文件。",
+faq_title:"常见问题",
+q1:"会不会把自己锁在服务器外？",a1:"照程序内的次序：先把自己的 IP 加入管理员白名单，再套用规则。宽带 IP 每 5 分钟自动同步。万一仍有问题，在服务器控制台执行程序说明内的紧急恢复 — 它会移除 Safe_* 规则并还原默认防火墙策略。",
+q2:"Windows 显示「未知发布者」，安全吗？",a2:"执行文件尚未签名，SmartScreen 对所有新独立程序都会这样警告。请只从本页的官方 GitHub Release 下载。销售足以承担证书费用后会安排签名；在此之前，我们宁可坦白说明。",
+q3:"应该下载哪个版本？",a3:"Windows 10/11 或 Server 2016–2025：旗舰版 FirewallGuard.exe。Windows Server 2012 / 2012 R2：FirewallGuard_Server2012.exe，并将其 assets 文件夹放在执行文件旁边。一个 PRO1 授权码可启用任一版本。",
+q4:"30 日试用后会怎样？",a4:"在 Polar 购买 PRO1，将授权码贴入程序，即成为该电脑的永久授权。您的规则、白名单与设置原封不动 — 无需重装或重新设置。",
+q5:"授权可以搬到新服务器吗？",a5:"可以。在旧机注销取得迁移证书，再在新机启用。若旧机已损坏，经 GitHub 仓库联系支持，可重设启用。",
+q6:"它可以取代防毒软件或备份吗？",a6:"不可以。FirewallGuard 决定谁可以敲门，并在有人试窗时大声警告。防毒、修补与经测试的备份仍是您的工作 — 60 秒检查可帮您找出缺口。",
+foot_github:"GitHub 仓库",foot_release:"下载 Release v1.0.3",foot_buy:"在 Polar 购买 PRO1",
+foot_note:"FirewallGuard 由 PopSoft Studio 开发。Windows 为 Microsoft 的商标。Telegram 为 Telegram Messenger Inc. 的商标。本产品与 Microsoft 或 Telegram 无关。"
+},
+"ja": {
+meta_title:"FirewallGuard — Anti-AIトラップ付き Windows サーバー用ファイアウォールガード",
+nav_features:"機能",nav_how:"仕組み",nav_pricing:"価格",nav_faq:"よくある質問",
+hero_badge:"v1.0.3 · Windows 10/11 & Server 2012–2025",
+hero_title:"Windows サーバーを、24時間見守る",
+hero_lede:"FirewallGuard は Windows 標準ファイアウォールを、RDP・Web・SQL サーバー向けの自動ガードに変えます。入れるのは指定した国と管理者IPだけ。AI駆動のスキャナーは罠にかかり、異常があれば即座に Telegram で通知します。ワンクリックで設定完了、ファイアウォールの専門知識は不要です。",
+cta_trial:"30日間無料トライアルをダウンロード",cta_buy:"PRO1 を購入 — US$249 永久ライセンス",
+hero_note:"トライアル中は全機能が使えます。1ライセンス・1台・サブスクリプションなし。決済とライセンスキーは Polar が担当します。",
+trust1_t:"Server 2012–2025",trust1_d:"フラッグシップ版と Server 2012 / 2012 R2 専用版",
+trust2_t:"24/7 バックグラウンドサービス",trust2_d:"誰もログインしていない間も守り続けます",
+trust3_t:"アプリは5言語",trust3_d:"English、繁體中文、简体中文、日本語、한국어 + ダークモード",
+trust4_t:"ワンクリック設定",trust4_d:"まず自分のIPを追加してからルールを適用 — 手順通りにやれば自分を締め出しません",
+how_title:"仕組み",
+how_lede:"サーバーの前に3層の防御が立ちます。すべて FirewallGuard が作成・維持する標準の Windows ファイアウォール規則で実行されます。",
+diag_in:"受信トラフィック",diag_in_d:"Web 80/443 · RDP · プローブ",
+diag_allow:"1 · Geo-IP & 管理者ホワイトリスト",diag_allow_d:"指定した国 + 管理者IP + LAN/VPN",
+diag_trap:"2 · AIプローブ罠 & AutoBan",diag_trap_d:"おとりポート 22、445、3306、11434…",
+diag_threat:"3 · 脅威インテル & RDP スケジュール",diag_threat_d:"Spamhaus DROP + 業務時間外ロック",
+diag_host:"保護された Windows ホスト",diag_host_d:"Windows ファイアウォール規則 (Safe_*)",
+step1_t:"まず自分を追加",step1_d:"ワンクリックで現在の公開IPを管理者ホワイトリストに追加。動的IPは5分ごとに再同期されるので、常につながります。",
+step2_t:"ルールを適用",step2_d:"Web ポートに到達できる国を選びます。RDP は管理者IPのみに制限され、設定した業務時間内だけにすることもできます。",
+step3_t:"サービスに見守らせる",step3_d:"24/7 サービスを一度インストールするだけ。プローブ罠、Anti-AI スコアリング、IP同期、アラートはウィンドウを閉じても動き続けます。",
+feat_title:"機能",
+feat_lede:"セキュリティ部門を持たない小規模チームや個人管理者 — 本物の Windows サーバーを運用する人のために作りました。",
+f1_t:"Anti-AI 防御",f1_d:"攻撃者は今や AI で機械の速度でスキャンし、IPを回してロックアウトを回避します。FirewallGuard は振る舞いでスコアリングします — 1つのIPが多数のアカウントを試す、1つのアカウントに多数のIPから、機械速度の連続失敗 — 単一IPではなくスコアで遮断します。ポート11434の偽 Ollama サービスは探るAIに偽データを食わせて遅らせ、誰も使わないカナリアアカウントが試されれば即座に警告します。",
+f2_t:"60秒侵入チェック",f2_d:"ボタン1つで「このマシンは既に侵入されていないか？」に答えます。未知の管理者アカウント、遠隔操作トロイの木馬、不審なスケジュールタスク、露出した SMB 445、SQL Server xp_cmdshell — チェックして平易な言葉で説明します。",
+f3_t:"ランサムウェア・カナリア — 警告のみ",f3_d:"選んだフォルダにおとりファイルを置きます。ランサムウェアが暗号化・改名・削除すれば数秒で通知。意図的に共有を自動ロックしないので、誤報で会社全体が止まることはありません。",
+f4_t:"Telegram アラート",f4_d:"IP遮断、侵入警告、カナリア検知は、ご自身の Telegram bot 経由で直接スマホへ。レート制限付きで通知が溢れません。アプリ内のステップガイドが Telegram 初心者を案内します。",
+f5_t:"QR Web 管理画面",f5_d:"スマホでQRコードを読み取れば内蔵の管理ページが開きます — IPやパスワードの入力不要。LAN、VPN、管理者ホワイトリストのアドレスのみ受け付け、PINをリセットすれば古いQRコードは即座に無効になります。",
+f6_t:"オープンAPI",f6_d:"ドキュメント付きのローカルAPIで、ご自身のスクリプトやツールから状態確認や遮断管理ができます。今の自動化を置き換えるのではなく、組み込めます。",
+f7_t:"Geo-IP ホワイトリスト & RDP スケジュール",f7_d:"APNIC の国別IP範囲を自動でダウンロードし、バッチ化したファイアウォール規則に変換します。リモートデスクトップは設定した業務時間と曜日以外はロックできます。",
+f8_t:"おとりポート & /24 AutoBan",f8_d:"SSH 22、SMB 445、MySQL 3306 などのおとりポートに触れた送信元IPは、本物のサービスに届く前に永久遮断されます。同じ /24 セグメントから2つの攻撃IPが出ればセグメント全体を遮断 — 管理者ホワイトリストは常に除外されます。",
+f9_t:"初心者のために",f9_d:"生のコードではなく平易な状態表示、CIDRの壁ではなくグループ化されたルール要約、すべてのコントロールにヒント、5つの表示言語とダークモード。高度な詳細は必要になるまで折りたたまれています。",
+ed1_t:"フラッグシップ版",ed1_d:"Windows 10/11 と Windows Server 2016–2025 用。Anti-AI スコアリング、偽AI罠、ダークモードを含む全機能。",
+ed2_t:"Server 2012 版",ed2_d:"多くの中小オフィスで現役の Windows Server 2012 / 2012 R2 向け別ビルド。同じライセンスキー、同じ設定ファイル — サーバーに必要な版を有効化してください。",
+ed_note:"両版とも同じ GitHub リリースに入っています。アプリの表示は5言語。このサイトでは Deutsch と Español を追加しています。",
+price_title:"価格",
+price_lede:"30日間、全機能を無料で試せます。サーバーに置く価値があると感じたら、一度の支払いで永久に使えます。",
+trial_t:"30日間無料トライアル",trial_li1:"全機能アンロック",trial_li2:"両エディション込み",trial_li3:"アカウント不要、カード不要",
+trial_btn:"GitHub Releases からダウンロード",
+pro_t:"PRO1 — 永久ライセンス、1台",pro_price_note:"一回払い",
+pro_li1:"1台分の永久ライセンス — サブスクリプションなし、更新なし",
+pro_li2:"フラッグシップ版と Server 2012 版の両方で使用可能",
+pro_li3:"マシン交換時のライセンス移行に対応",
+pro_li4:"Polar による安全な決済と即時ライセンスキー発行",
+pro_btn:"Polar で PRO1 を購入",
+price_note:"価格は米ドル表示。お住まいの国により Polar が税金を加算する場合があります。ライセンスキーをアプリに貼り付けて有効化 — 同じPCへの再インストールで有効化回数は消費されません。",
+honest_title:"ダウンロード前に、正直にお伝えします",
+h1_t:"プログラムはまだコード署名されていません",h1_d:"初回実行時、Windows SmartScreen に「不明な発行者」の警告が出ます。現時点では想定内です。必ずこのページからリンクする公式 GitHub リリースからダウンロードし、ミラーやメッセージの添付ファイルからは入手しないでください。",
+h2_t:"カーネルドライバーなし、誇張なし",h2_d:"FirewallGuard はカーネルドライバーをインストールしません。標準の Windows ファイアウォール規則（Safe_* という名前）を作成・維持し、ログを監視します — すべての規則は Windows ファイアウォールでご自身で確認・無効化・削除できます。",
+h3_t:"ポスト量子：ロードマップであり、機能ではありません",h3_d:"ライセンス署名は現在 Ed25519 を使用しています。ポスト量子対応はロードマップ上です。v1.0.3 では未対応であり、出荷するまで対応済みとは主張しません。",
+h4_t:"ガードであって、アンチウイルスではありません",h4_d:"FirewallGuard は誰がサーバーに到達できるかを制御し、素早く警告します。アンチウイルス、Windows Update、バックアップはそのまま維持してください — カナリアは警告するだけで、ファイルを復元しません。",
+faq_title:"よくある質問",
+q1:"自分のサーバーから締め出されませんか？",a1:"アプリの順序通りに：まず自分のIPを管理者ホワイトリストに追加し、それからルールを適用してください。回線IPは5分ごとに再同期されます。それでも問題が起きたら、サーバーのコンソールからアプリのヘルプにある緊急復旧を実行してください — Safe_* 規則を削除し、既定のファイアウォールポリシーに戻します。",
+q2:"Windows が「不明な発行者」と言います。安全ですか？",a2:"実行ファイルが未署名のため、SmartScreen は新しいインディープログラムすべてにこの警告を出します。このページの公式 GitHub リリースからのみダウンロードしてください。売上が証明書費用をまかなえるようになったら署名する計画です。それまでは隠さず正直にお伝えします。",
+q3:"どちらの版をダウンロードすべきですか？",a3:"Windows 10/11 または Server 2016–2025：フラッグシップ版 FirewallGuard.exe。Windows Server 2012 / 2012 R2：FirewallGuard_Server2012.exe で、assets フォルダを実行ファイルの隣に置いてください。PRO1 キー1つでどちらの版も有効化できます。",
+q4:"30日トライアルの後はどうなりますか？",a4:"Polar で PRO1 を購入し、ライセンスキーをアプリに貼り付ければ、そのPCの永久ライセンスになります。ルール、ホワイトリスト、設定はそのまま — 再インストールも再設定も不要です。",
+q5:"ライセンスを新しいサーバーへ移せますか？",a5:"はい。旧マシンで無効化して移行証明書を取得し、新マシンで有効化してください。旧マシンが壊れている場合は GitHub リポジトリ経由でサポートに連絡すれば、有効化をリセットできます。",
+q6:"アンチウイルスやバックアップの代わりになりますか？",a6:"なりません。FirewallGuard は誰がドアをノックできるかを決め、窓を試す者がいれば叫びます。アンチウイルス、パッチ適用、テスト済みバックアップは引き続きあなたの仕事です — 60秒チェックが弱点を見つける手助けをします。",
+foot_github:"GitHub リポジトリ",foot_release:"Release v1.0.3 ダウンロード",foot_buy:"Polar で PRO1 を購入",
+foot_note:"FirewallGuard は PopSoft Studio 製です。Windows は Microsoft の商標です。Telegram は Telegram Messenger Inc. の商標です。本製品は Microsoft や Telegram と提携していません。"
+},
+"ko": {
+meta_title:"FirewallGuard — Anti-AI 트랩을 갖춘 Windows 서버 방화벽 가드",
+nav_features:"기능",nav_how:"작동 방식",nav_pricing:"가격",nav_faq:"자주 묻는 질문",
+hero_badge:"v1.0.3 · Windows 10/11 & Server 2012–2025",
+hero_title:"Windows 서버를 24시간 지킵니다",
+hero_lede:"FirewallGuard는 내장 Windows 방화벽을 RDP, 웹, SQL 서버용 자동 가드로 바꿉니다. 지정한 국가와 관리자 IP만 들어올 수 있고, AI 기반 스캐너는 함정에 빠지며, 이상이 생기면 즉시 Telegram 알림을 받습니다. 클릭 한 번으로 설정 완료 — 방화벽 전문 지식이 필요 없습니다.",
+cta_trial:"30일 무료 체험 다운로드",cta_buy:"PRO1 구매 — US$249 영구 라이선스",
+hero_note:"체험 기간 동안 모든 기능을 사용할 수 있습니다. 라이선스 1개, PC 1대, 구독 없음. 결제와 라이선스 키는 Polar가 처리합니다.",
+trust1_t:"Server 2012–2025",trust1_d:"플래그십 에디션과 Server 2012 / 2012 R2 전용 에디션",
+trust2_t:"24/7 백그라운드 서비스",trust2_d:"아무도 로그인하지 않은 동안에도 계속 지킵니다",
+trust3_t:"앱 5개 언어",trust3_d:"English, 繁體中文， 简体中文， 日本語， 한국어 — 다크 모드 포함",
+trust4_t:"원클릭 설정",trust4_d:"먼저 내 IP를 추가한 뒤 규칙을 적용 — 순서를 따르면 스스로를 잠그지 않습니다",
+how_title:"작동 방식",
+how_lede:"서버 앞에 세 겹의 방어가 섭니다. 모두 FirewallGuard가 만들고 유지하는 표준 Windows 방화벽 규칙으로 실행됩니다.",
+diag_in:"인바운드 트래픽",diag_in_d:"웹 80/443 · RDP · 프로브",
+diag_allow:"1 · Geo-IP 및 관리자 허용 목록",diag_allow_d:"지정한 국가 + 관리자 IP + LAN/VPN",
+diag_trap:"2 · AI 프로브 트랩 & AutoBan",diag_trap_d:"미끼 포트 22, 445, 3306, 11434…",
+diag_threat:"3 · 위협 인텔 & RDP 스케줄",diag_threat_d:"Spamhaus DROP + 업무 시간 외 잠금",
+diag_host:"보호되는 Windows 호스트",diag_host_d:"Windows 방화벽 규칙 (Safe_*)",
+step1_t:"먼저 나를 추가",step1_d:"클릭 한 번으로 현재 공인 IP를 관리자 허용 목록에 추가합니다. 유동 IP는 5분마다 다시 동기화되어 항상 접속할 수 있습니다.",
+step2_t:"규칙 적용",step2_d:"웹 포트에 도달할 수 있는 국가를 선택하세요. RDP는 관리자 IP로만 제한되며, 설정한 업무 시간에만 열 수도 있습니다.",
+step3_t:"서비스가 지키게 하기",step3_d:"24/7 서비스를 한 번 설치하면 됩니다. 프로브 트랩, Anti-AI 점수, IP 동기화, 알림은 창을 닫아도 계속 작동합니다.",
+feat_title:"기능",
+feat_lede:"보안 부서가 없는 소규모 팀과 개인 관리자 — 실제로 Windows 서버를 운영하는 사람을 위해 만들었습니다.",
+f1_t:"Anti-AI 방어",f1_d:"공격자는 이제 AI로 기계 속도로 스캔하며 IP를 돌려 잠금을 피합니다. FirewallGuard는 행동으로 점수를 매깁니다 — 하나의 IP가 여러 계정을 시도, 하나의 계정에 여러 IP에서, 기계 속도의 연속 실패 — 단일 IP가 아니라 점수로 차단합니다. 11434 포트의 가짜 Ollama 서비스는 탐색하는 AI에게 가짜 데이터를 먹이고 느리게 만들며, 아무도 쓰지 않는 카나리 계정이 시도되면 즉시 경고합니다.",
+f2_t:"60초 침입 점검",f2_d:"버튼 하나로 “이 컴퓨터가 이미 침입당했는가?”에 답합니다. 알 수 없는 관리자 계정, 원격 제어 트로이목마, 의심스러운 예약 작업, 노출된 SMB 445, SQL Server xp_cmdshell — 점검하고 쉬운 말로 설명합니다.",
+f3_t:"랜섬웨어 카나리 — 경고만",f3_d:"선택한 폴더에 미끼 파일을 심습니다. 랜섬웨어가 암호화·이름 변경·삭제하면 몇 초 안에 알림을 받습니다. 의도적으로 공유를 자동 잠그지 않으므로, 오탐으로 회사 전체가 멈추는 일은 없습니다.",
+f4_t:"Telegram 알림",f4_d:"IP 차단, 침입 경고, 카나리 감지는 본인의 Telegram bot을 통해 휴대폰으로 바로 전송되며, 속도 제한으로 알림이 넘치지 않습니다. 앱 내 단계별 가이드가 Telegram 초보자를 안내합니다.",
+f5_t:"QR 웹 관리자",f5_d:"휴대폰으로 QR 코드를 스캔하면 내장 관리자 페이지가 열립니다 — IP나 비밀번호 입력 불필요. LAN, VPN, 관리자 허용 목록 주소만 받아들이며, PIN을 재설정하면 이전 QR 코드는 즉시 무효가 됩니다.",
+f6_t:"오픈 API",f6_d:"문서화된 로컬 API로 본인의 스크립트와 도구에서 상태를 읽고 차단을 관리할 수 있어, 기존 자동화를 대체하지 않고 결합할 수 있습니다.",
+f7_t:"Geo-IP 허용 목록 & RDP 스케줄",f7_d:"APNIC 국가별 IP 범위를 자동으로 내려받아 일괄 방화벽 규칙으로 변환합니다. 원격 데스크톱은 설정한 업무 시간과 요일 외에는 잠글 수 있습니다.",
+f8_t:"미끼 포트 & /24 AutoBan",f8_d:"SSH 22, SMB 445, MySQL 3306 같은 미끼 포트를 건드린 출발 IP는 실제 서비스에 닿기 전에 영구 차단됩니다. 같은 /24 구간에서 공격 IP가 두 개 나오면 구간 전체를 차단합니다 — 관리자 허용 목록은 항상 제외됩니다.",
+f9_t:"초보자를 위해",f9_d:"원시 코드 대신 쉬운 상태 표시, CIDR 벽 대신 그룹화된 규칙 요약, 모든 컨트롤에 힌트, 5개 인터페이스 언어와 다크 모드. 고급 세부 사항은 필요할 때까지 접혀 있습니다.",
+ed1_t:"플래그십 에디션",ed1_d:"Windows 10/11 및 Windows Server 2016–2025용. Anti-AI 점수, 가짜 AI 트랩, 다크 모드를 포함한 전체 기능.",
+ed2_t:"Server 2012 에디션",ed2_d:"많은 소규모 사무실에서 현역인 Windows Server 2012 / 2012 R2용 별도 빌드. 같은 라이선스 키, 같은 설정 파일 — 서버에 필요한 에디션을 활성화하세요.",
+ed_note:"두 에디션 모두 같은 GitHub 릴리스에 들어 있습니다. 앱 인터페이스는 5개 언어이며, 이 웹사이트에는 Deutsch와 Español이 추가되어 있습니다.",
+price_title:"가격",
+price_lede:"30일 동안 모든 기능을 무료로 체험하세요. 서버에 둘 가치가 있다고 느끼면, 한 번의 결제로 영구히 사용할 수 있습니다.",
+trial_t:"30일 무료 체험",trial_li1:"모든 기능 잠금 해제",trial_li2:"두 에디션 모두 포함",trial_li3:"계정 불필요, 카드 불필요",
+trial_btn:"GitHub Releases에서 다운로드",
+pro_t:"PRO1 — 영구 라이선스, PC 1대",pro_price_note:"일회성",
+pro_li1:"PC 1대 영구 라이선스 — 구독 없음, 갱신 없음",
+pro_li2:"플래그십과 Server 2012 에디션 모두에서 사용 가능",
+pro_li3:"기기 교체 시 라이선스 이전 지원",
+pro_li4:"Polar를 통한 안전한 결제와 즉시 라이선스 키 발급",
+pro_btn:"Polar에서 PRO1 구매",
+price_note:"가격은 미국 달러 기준입니다. 거주 국가에 따라 Polar가 세금을 추가할 수 있습니다. 라이선스 키를 앱에 붙여넣어 활성화하세요 — 같은 PC에 재설치해도 활성화 횟수를 소모하지 않습니다.",
+honest_title:"다운로드 전에 솔직히 알려드립니다",
+h1_t:"프로그램은 아직 코드 서명이 없습니다",h1_d:"처음 실행하면 Windows SmartScreen에 “알 수 없는 게시자” 경고가 표시됩니다. 현재로서는 예상된 동작입니다. 반드시 이 페이지에서 링크하는 공식 GitHub 릴리스에서 다운로드하고, 미러나 메시지 첨부 파일에서는 받지 마세요.",
+h2_t:"커널 드라이버 없음, 과장 없음",h2_d:"FirewallGuard는 커널 드라이버를 설치하지 않습니다. 표준 Windows 방화벽 규칙(Safe_* 이름)을 만들고 유지하며 로그를 감시합니다 — 모든 규칙은 Windows 방화벽에서 직접 확인·비활성화·삭제할 수 있습니다.",
+h3_t:"포스트양자: 로드맵이지 기능이 아닙니다",h3_d:"라이선스 서명은 현재 Ed25519를 사용합니다. 포스트양자 대응은 로드맵에 있습니다. v1.0.3에서는 지원하지 않으며, 출시 전까지 지원한다고 주장하지 않겠습니다.",
+h4_t:"가드이지, 안티바이러스가 아닙니다",h4_d:"FirewallGuard는 누가 서버에 도달할 수 있는지를 제어하고 빠르게 경고합니다. 안티바이러스, Windows 업데이트, 백업은 그대로 유지하세요 — 카나리는 경고할 뿐 파일을 복원하지 않습니다.",
+faq_title:"자주 묻는 질문",
+q1:"내 서버에서 스스로 잠기지는 않나요?",a1:"앱의 순서를 따르세요: 먼저 내 IP를 관리자 허용 목록에 추가한 뒤 규칙을 적용하세요. 회선 IP는 5분마다 다시 동기화됩니다. 그래도 문제가 생기면 서버 콘솔에서 앱 도움말의 긴급 복구를 실행하세요 — Safe_* 규칙을 제거하고 기본 방화벽 정책으로 되돌립니다.",
+q2:"Windows가 “알 수 없는 게시자”라고 합니다. 안전한가요?",a2:"실행 파일에 서명이 없어 SmartScreen은 모든 새로운 인디 프로그램에 이 경고를 표시합니다. 이 페이지의 공식 GitHub 릴리스에서만 다운로드하세요. 매출이 인증서 비용을 감당할 수 있게 되면 서명할 계획입니다. 그때까지 숨기지 않고 솔직히 알리겠습니다.",
+q3:"어느 에디션을 다운로드해야 하나요?",a3:"Windows 10/11 또는 Server 2016–2025: 플래그십 FirewallGuard.exe. Windows Server 2012 / 2012 R2: FirewallGuard_Server2012.exe이며, assets 폴더를 실행 파일 옆에 두세요. PRO1 키 하나로 어느 에디션이든 활성화할 수 있습니다.",
+q4:"30일 체험 후에는 어떻게 되나요?",a4:"Polar에서 PRO1을 구매하고 라이선스 키를 앱에 붙여넣으면 해당 PC의 영구 라이선스가 됩니다. 규칙, 허용 목록, 설정은 그대로 유지됩니다 — 재설치도 재설정도 필요 없습니다.",
+q5:"라이선스를 새 서버로 옮길 수 있나요?",a5:"네. 이전 기기에서 비활성화해 이전 인증서를 받고 새 기기에서 활성화하세요. 이전 기기가 고장 났다면 GitHub 저장소를 통해 지원에 연락하면 활성화를 재설정할 수 있습니다.",
+q6:"안티바이러스나 백업을 대신하나요?",a6:"아닙니다. FirewallGuard는 누가 문을 두드릴 수 있는지를 정하고, 누군가 창문을 시도하면 소리칩니다. 안티바이러스, 패치, 테스트된 백업은 여전히 당신의 몫입니다 — 60초 점검이 약점을 찾는 데 도움을 줍니다.",
+foot_github:"GitHub 저장소",foot_release:"Release v1.0.3 다운로드",foot_buy:"Polar에서 PRO1 구매",
+foot_note:"FirewallGuard는 PopSoft Studio 제품입니다. Windows는 Microsoft의 상표입니다. Telegram은 Telegram Messenger Inc.의 상표입니다. 이 제품은 Microsoft나 Telegram과 제휴하지 않았습니다."
+},
+"de": {
+meta_title:"FirewallGuard — Windows-Server-Firewall-Wächter mit Anti-AI-Falle",
+nav_features:"Funktionen",nav_how:"So funktioniert es",nav_pricing:"Preise",nav_faq:"Häufige Fragen",
+hero_badge:"v1.0.3 · Windows 10/11 & Server 2012–2025",
+hero_title:"Ihr Windows-Server, rund um die Uhr bewacht",
+hero_lede:"FirewallGuard macht die eingebaute Windows-Firewall zu einem automatischen Wächter für RDP-, Web- und SQL-Server: Nur Ihre Länder und Ihre Admin-IPs kommen herein, KI-gesteuerte Scanner tappen in eine Falle, und bei Problemen erhalten Sie sofort eine Telegram-Warnung. Einrichtung mit einem Klick — kein Firewall-Wissen nötig.",
+cta_trial:"30 Tage kostenlos testen",cta_buy:"PRO1 kaufen — US$249 lebenslang",
+hero_note:"Alle Funktionen während der Testphase. Eine Lizenz, ein PC, kein Abonnement. Kauf und Lizenzschlüssel über Polar.",
+trust1_t:"Server 2012–2025",trust1_d:"Flaggschiff-Edition plus eigene Edition für Server 2012 / 2012 R2",
+trust2_t:"24/7-Hintergrunddienst",trust2_d:"Bewacht weiter, bevor sich jemand anmeldet",
+trust3_t:"5 App-Sprachen",trust3_d:"English, 繁體中文， 简体中文， 日本語， 한국어 — plus Dunkelmodus",
+trust4_t:"Einrichtung mit einem Klick",trust4_d:"Erst Ihre IP hinzufügen, dann Regeln anwenden — wer den Schritten folgt, sperrt sich nicht aus",
+how_title:"So funktioniert es",
+how_lede:"Drei Schichten stehen vor Ihrem Server, alle durchgesetzt von Standard-Windows-Firewallregeln, die FirewallGuard für Sie erstellt und pflegt.",
+diag_in:"Eingehender Datenverkehr",diag_in_d:"Web 80/443 · RDP · Sondierungen",
+diag_allow:"1 · Geo-IP- & Admin-Whitelist",diag_allow_d:"Ihre Länder + Admin-IPs + LAN/VPN",
+diag_trap:"2 · KI-Sondierungsfalle & AutoBan",diag_trap_d:"Köder-Ports 22, 445, 3306, 11434…",
+diag_threat:"3 · Threat Intel & RDP-Zeitplan",diag_threat_d:"Spamhaus DROP + Sperre außerhalb der Bürozeiten",
+diag_host:"Geschützter Windows-Host",diag_host_d:"Windows-Firewallregeln (Safe_*)",
+step1_t:"Zuerst sich selbst hinzufügen",step1_d:"Ein Klick setzt Ihre aktuelle öffentliche IP auf die Admin-Whitelist. Eine dynamische Breitband-IP wird alle 5 Minuten neu synchronisiert, damit Sie erreichbar bleiben.",
+step2_t:"Regeln anwenden",step2_d:"Wählen Sie die Länder, die Ihre Web-Ports erreichen dürfen. RDP bleibt auf Admin-IPs beschränkt, auf Wunsch nur während Ihrer Bürozeiten.",
+step3_t:"Den Dienst wachen lassen",step3_d:"Installieren Sie den 24/7-Dienst einmal. Sondierungsfallen, Anti-AI-Bewertung, IP-Sync und Warnungen laufen weiter, auch wenn das Fenster geschlossen ist.",
+feat_title:"Funktionen",
+feat_lede:"Gebaut für kleine Teams und Einzel-Admins, die einen echten Windows-Server betreiben, aber keine Sicherheitsabteilung haben.",
+f1_t:"Anti-AI-Abwehr",f1_d:"Angreifer scannen heute mit KI in Maschinengeschwindigkeit und rotieren IPs, um Sperren zu umgehen. FirewallGuard bewertet Verhalten — eine IP, die viele Konten probiert, ein Konto von vielen IPs, Fehlversuche im Maschinentakt — und sperrt nach Punktzahl, nicht nur nach einzelner IP. Ein gefälschter Ollama-Dienst auf Port 11434 füttert sondierende KIs mit Mülldaten und bremst sie aus; Kanarienvogel-Konten, die kein Mensch nutzt, lösen sofort Alarm aus.",
+f2_t:"60-Sekunden-Einbruchsprüfung",f2_d:"Ein Knopf beantwortet die Frage „Wurde diese Maschine schon geknackt?“: unbekannte Admin-Konten, Fernsteuerungs-Trojaner, verdächtige geplante Aufgaben, offenes SMB 445 und SQL Server xp_cmdshell — geprüft und in einfacher Sprache erklärt.",
+f3_t:"Ransomware-Kanarienvogel — nur Warnung",f3_d:"Köderdateien werden in Ordnern Ihrer Wahl platziert. Verschlüsselt, benennt oder löscht Ransomware eine davon, werden Sie binnen Sekunden gewarnt. Freigaben werden bewusst nicht automatisch gesperrt, damit ein Fehlalarm nie die ganze Firma lahmlegt.",
+f4_t:"Telegram-Warnungen",f4_d:"IP-Sperren, Einbruchswarnungen und Kanarienvogel-Treffer gehen über Ihren eigenen Telegram-Bot direkt aufs Handy, ratenbegrenzt gegen Nachrichtenflut. Eine Schritt-für-Schritt-Anleitung in der App führt Telegram-Neulinge durch die Einrichtung.",
+f5_t:"QR-Web-Admin",f5_d:"Scannen Sie einen QR-Code mit dem Handy, um die eingebaute Admin-Seite zu öffnen — kein IP- oder Passwort-Tippen. Sie akzeptiert nur LAN-, VPN- und Admin-Whitelist-Adressen, und ein PIN-Reset macht alte QR-Codes sofort ungültig.",
+f6_t:"Offene API",f6_d:"Eine dokumentierte lokale API lässt Ihre eigenen Skripte und Werkzeuge Status lesen und Sperren verwalten, sodass sich FirewallGuard in Ihre vorhandene Automatisierung einfügt, statt sie zu ersetzen.",
+f7_t:"Geo-IP-Whitelist & RDP-Zeitplan",f7_d:"Länder-IP-Bereiche von APNIC werden automatisch heruntergeladen und in gebündelte Firewallregeln verwandelt. Remotedesktop lässt sich außerhalb Ihrer Bürozeiten und Wochentage sperren.",
+f8_t:"Köder-Ports & /24-AutoBan",f8_d:"Wer einen Köder-Port wie SSH 22, SMB 445 oder MySQL 3306 berührt, wird dauerhaft gesperrt, bevor er Ihre echten Dienste erreicht. Zwei Angreifer aus demselben /24-Segment sperren das ganze Segment — Ihre Admin-Whitelist ist immer ausgenommen.",
+f9_t:"Für Einsteiger gemacht",f9_d:"Klare Statusmeldungen statt Rohcodes, gruppierte Regelübersichten statt CIDR-Wänden, Hinweise an jedem Bedienelement, fünf Oberflächensprachen und ein Dunkelmodus. Fortgeschrittene Details bleiben eingeklappt, bis Sie sie brauchen.",
+ed1_t:"Flaggschiff-Edition",ed1_d:"Für Windows 10/11 und Windows Server 2016–2025. Der volle Funktionsumfang, inklusive Anti-AI-Bewertung, gefälschter KI-Falle und Dunkelmodus.",
+ed2_t:"Server-2012-Edition",ed2_d:"Ein eigener Build für Windows Server 2012 und 2012 R2, die in vielen kleinen Büros noch laufen. Gleicher Lizenzschlüssel, gleiche Einstellungsdatei — aktivieren Sie die Edition, die Ihr Server braucht.",
+ed_note:"Beide Editionen liegen im selben GitHub-Release. Die App-Oberfläche spricht fünf Sprachen; diese Website ergänzt Deutsch und Español.",
+price_title:"Preise",
+price_lede:"Testen Sie 30 Tage lang alles kostenlos. Wenn es sich seinen Platz auf Ihrem Server verdient, bleibt es mit einer Zahlung für immer dort.",
+trial_t:"30 Tage kostenlos testen",trial_li1:"Alle Funktionen freigeschaltet",trial_li2:"Beide Editionen enthalten",trial_li3:"Kein Konto, keine Karte",
+trial_btn:"Von GitHub Releases herunterladen",
+pro_t:"PRO1 — lebenslang, 1 PC",pro_price_note:"einmalig",
+pro_li1:"Lebenslange Lizenz für einen PC — kein Abonnement, keine Verlängerung",
+pro_li2:"Funktioniert in Flaggschiff- und Server-2012-Edition",
+pro_li3:"Lizenzübertragung beim Gerätewechsel unterstützt",
+pro_li4:"Sicherer Kauf und sofortiger Lizenzschlüssel über Polar",
+pro_btn:"PRO1 auf Polar kaufen",
+price_note:"Preise in US-Dollar. Polar kann je nach Land Steuern hinzufügen. Fügen Sie den Lizenzschlüssel in die App ein, um zu aktivieren — derselbe PC kann ohne zusätzliche Aktivierung neu installiert werden.",
+honest_title:"Klare Antworten, bevor Sie herunterladen",
+h1_t:"Das Programm ist noch nicht code-signiert",h1_d:"Windows SmartScreen zeigt beim ersten Start eine Warnung „unbekannter Herausgeber“. Das ist derzeit zu erwarten. Laden Sie nur vom offiziellen GitHub-Release herunter, das auf dieser Seite verlinkt ist, niemals von einem Spiegel oder einem Nachrichtenanhang.",
+h2_t:"Kein Kernel-Treiber, keine Übertreibung",h2_d:"FirewallGuard installiert keinen Kernel-Treiber. Es erstellt und pflegt Standard-Windows-Firewallregeln (mit Namen Safe_*) und überwacht die Protokolle — Sie können jede Regel selbst in der Windows-Firewall prüfen, deaktivieren oder entfernen.",
+h3_t:"Post-Quanten: Roadmap, keine Funktion",h3_d:"Lizenzsignaturen nutzen heute Ed25519. Post-Quanten-Bereitschaft steht auf der Roadmap; in v1.0.3 wird sie nicht unterstützt, und wir behaupten nichts anderes, bis sie ausgeliefert ist.",
+h4_t:"Ein Wächter, kein Antivirus",h4_d:"FirewallGuard steuert, wer Ihren Server erreichen kann, und warnt Sie schnell. Behalten Sie Antivirus, Windows-Updates und Backups bei — der Kanarienvogel warnt Sie, er stellt keine Dateien wieder her.",
+faq_title:"Häufige Fragen",
+q1:"Sperre ich mich von meinem eigenen Server aus?",a1:"Folgen Sie der Reihenfolge in der App: erst Ihre eigene IP auf die Admin-Whitelist, dann Regeln anwenden. Ihre Breitband-IP wird alle 5 Minuten neu synchronisiert. Falls doch etwas schiefgeht, führen Sie an der Serverkonsole die Notfall-Wiederherstellung aus der App-Hilfe aus — sie entfernt die Safe_*-Regeln und stellt die Standard-Firewallrichtlinie wieder her.",
+q2:"Windows sagt „unbekannter Herausgeber“. Ist das sicher?",a2:"Die ausführbare Datei ist noch nicht signiert, daher warnt SmartScreen bei jedem neuen Indie-Programm so. Laden Sie nur vom offiziellen GitHub-Release auf dieser Seite herunter. Signierung ist geplant, sobald die Verkäufe die Zertifikatskosten decken; bis dahin sagen wir es lieber offen, als es zu verstecken.",
+q3:"Welche Edition soll ich herunterladen?",a3:"Windows 10/11 oder Server 2016–2025: die Flaggschiff-Datei FirewallGuard.exe. Windows Server 2012 oder 2012 R2: FirewallGuard_Server2012.exe, und lassen Sie den assets-Ordner neben der ausführbaren Datei. Ein PRO1-Schlüssel aktiviert beide Editionen.",
+q4:"Was passiert nach den 30 Testtagen?",a4:"Kaufen Sie PRO1 auf Polar, fügen Sie den Lizenzschlüssel in die App ein, und sie wird zur lebenslangen Lizenz für diesen PC. Ihre Regeln, Whitelist und Einstellungen bleiben genau wie sie sind — nichts neu installieren oder neu einrichten.",
+q5:"Kann ich die Lizenz auf einen neuen Server übertragen?",a5:"Ja. Deaktivieren Sie auf der alten Maschine, um ein Übertragungszertifikat zu erhalten, und aktivieren Sie dann auf der neuen. Ist die alte Maschine defekt, wenden Sie sich über das GitHub-Repository an den Support, und die Aktivierung kann zurückgesetzt werden.",
+q6:"Ersetzt es mein Antivirus oder meine Backups?",a6:"Nein. FirewallGuard entscheidet, wer an die Tür klopfen darf, und schreit, wenn jemand die Fenster probiert. Antivirus, Patchen und getestete Backups bleiben Ihre Aufgabe — die 60-Sekunden-Prüfung hilft Ihnen, die Lücken zu finden.",
+foot_github:"GitHub-Repository",foot_release:"Release v1.0.3 herunterladen",foot_buy:"PRO1 auf Polar kaufen",
+foot_note:"FirewallGuard von PopSoft Studio. Windows ist eine Marke von Microsoft. Telegram ist eine Marke von Telegram Messenger Inc. Dieses Produkt ist nicht mit Microsoft oder Telegram verbunden."
+},
+"es": {
+meta_title:"FirewallGuard — Guardián de firewall para servidores Windows con trampa Anti-AI",
+nav_features:"Funciones",nav_how:"Cómo funciona",nav_pricing:"Precios",nav_faq:"Preguntas frecuentes",
+hero_badge:"v1.0.3 · Windows 10/11 y Server 2012–2025",
+hero_title:"Tu servidor Windows, vigilado las 24 horas",
+hero_lede:"FirewallGuard convierte el firewall integrado de Windows en un guardián automático para servidores RDP, web y SQL: solo entran tus países y tus IP de administrador, los escáneres impulsados por IA caen en una trampa y recibes una alerta de Telegram en cuanto algo va mal. Configuración con un clic, sin necesidad de conocimientos de firewall.",
+cta_trial:"Descargar prueba gratuita de 30 días",cta_buy:"Comprar PRO1 — US$249 de por vida",
+hero_note:"Todas las funciones durante la prueba. Una licencia, un PC, sin suscripción. Pago y clave de licencia a través de Polar.",
+trust1_t:"Server 2012–2025",trust1_d:"Edición principal más una edición dedicada para Server 2012 / 2012 R2",
+trust2_t:"Servicio en segundo plano 24/7",trust2_d:"Sigue vigilando antes de que nadie inicie sesión",
+trust3_t:"App en 5 idiomas",trust3_d:"English, 繁體中文， 简体中文， 日本語， 한국어 — más modo oscuro",
+trust4_t:"Configuración con un clic",trust4_d:"Primero añade tu IP, luego aplica las reglas: siguiendo los pasos no te encierras fuera",
+how_title:"Cómo funciona",
+how_lede:"Tres capas se sitúan delante de tu servidor, todas aplicadas por reglas estándar del firewall de Windows que FirewallGuard crea y mantiene por ti.",
+diag_in:"Tráfico entrante",diag_in_d:"Web 80/443 · RDP · sondeos",
+diag_allow:"1 · Lista blanca Geo-IP y de administradores",diag_allow_d:"Tus países + IP de administrador + LAN/VPN",
+diag_trap:"2 · Trampa para sondeos de IA y AutoBan",diag_trap_d:"Puertos señuelo 22, 445, 3306, 11434…",
+diag_threat:"3 · Inteligencia de amenazas y horario RDP",diag_threat_d:"Spamhaus DROP + bloqueo fuera del horario laboral",
+diag_host:"Host Windows protegido",diag_host_d:"Reglas del firewall de Windows (Safe_*)",
+step1_t:"Añádete primero",step1_d:"Un clic añade tu IP pública actual a la lista blanca de administradores. Una IP de banda ancha dinámica se resincroniza cada 5 minutos para que sigas siendo alcanzable.",
+step2_t:"Aplica las reglas",step2_d:"Elige los países que pueden llegar a tus puertos web. RDP queda limitado a las IP de administrador, opcionalmente solo durante tu horario laboral.",
+step3_t:"Deja que el servicio vigile",step3_d:"Instala el servicio 24/7 una sola vez. Las trampas de sondeo, la puntuación Anti-AI, la sincronización de IP y las alertas siguen funcionando aunque cierres la ventana.",
+feat_title:"Funciones",
+feat_lede:"Creado para equipos pequeños y administradores en solitario que ejecutan un servidor Windows real pero no tienen un departamento de seguridad.",
+f1_t:"Defensa Anti-AI",f1_d:"Los atacantes ahora escanean con IA a velocidad de máquina, rotando IP para esquivar bloqueos. FirewallGuard puntúa el comportamiento — una IP probando muchas cuentas, una cuenta desde muchas IP, fallos en ráfaga a velocidad de máquina — y bloquea por puntuación, no solo por una IP. Un servicio Ollama falso en el puerto 11434 alimenta a las IA que sondean con datos basura y las frena; las cuentas canario que ningún humano usa disparan una alerta instantánea.",
+f2_t:"Comprobación de intrusión en 60 segundos",f2_d:"Un botón responde a «¿ya han entrado en esta máquina?»: cuentas de administrador desconocidas, troyanos de control remoto, tareas programadas sospechosas, SMB 445 expuesto y xp_cmdshell de SQL Server, comprobado y explicado en lenguaje sencillo.",
+f3_t:"Canario antiransomware — solo alerta",f3_d:"Se plantan archivos señuelo en las carpetas que elijas. Si un ransomware cifra, renombra o elimina uno, recibes la alerta en segundos. Deliberadamente no bloquea tus recursos compartidos de forma automática, para que una falsa alarma nunca detenga toda la oficina.",
+f4_t:"Alertas por Telegram",f4_d:"Bloqueos de IP, avisos de intrusión y activaciones del canario llegan directamente a tu teléfono mediante tu propio bot de Telegram, con límite de frecuencia para no inundarte. Una guía paso a paso en la app acompaña a quienes nunca han usado Telegram.",
+f5_t:"Administración web con QR",f5_d:"Escanea un código QR con tu teléfono para abrir la página de administración integrada, sin teclear IP ni contraseñas. Solo acepta direcciones LAN, VPN y de la lista blanca de administradores, y restablecer el PIN invalida al instante los QR antiguos.",
+f6_t:"API abierta",f6_d:"Una API local documentada permite que tus propios scripts y herramientas lean el estado y gestionen bloqueos, para que FirewallGuard encaje en la automatización que ya ejecutas en lugar de reemplazarla.",
+f7_t:"Lista blanca Geo-IP y horario RDP",f7_d:"Los rangos de IP por país de APNIC se descargan y se convierten automáticamente en reglas de firewall por lotes. El Escritorio remoto puede bloquearse fuera del horario laboral y los días de semana que elijas.",
+f8_t:"Puertos señuelo y AutoBan /24",f8_d:"Toca un puerto señuelo como SSH 22, SMB 445 o MySQL 3306 y la IP de origen queda bloqueada para siempre, antes de llegar a tus servicios reales. Dos atacantes del mismo segmento /24 bloquean todo el segmento; tu lista blanca de administradores siempre queda excluida.",
+f9_t:"Pensado para principiantes",f9_d:"Estados en lenguaje sencillo en lugar de códigos crudos, resúmenes de reglas agrupados en lugar de muros de CIDR, sugerencias en cada control, cinco idiomas de interfaz y modo oscuro. Los detalles avanzados permanecen plegados hasta que los pides.",
+ed1_t:"Edición principal",ed1_d:"Para Windows 10/11 y Windows Server 2016–2025. Todas las funciones, incluida la puntuación Anti-AI, la trampa de IA falsa y el modo oscuro.",
+ed2_t:"Edición Server 2012",ed2_d:"Una compilación separada para Windows Server 2012 y 2012 R2, que muchas oficinas pequeñas aún utilizan. Misma clave de licencia, mismo archivo de configuración: activa la edición que tu servidor necesite.",
+ed_note:"Ambas ediciones están en la misma versión de GitHub. La interfaz de la app habla cinco idiomas; este sitio web añade Deutsch y Español.",
+price_title:"Precios",
+price_lede:"Prueba todo gratis durante 30 días. Si se gana su sitio en tu servidor, un solo pago lo mantiene allí de por vida.",
+trial_t:"Prueba gratuita de 30 días",trial_li1:"Todas las funciones desbloqueadas",trial_li2:"Ambas ediciones incluidas",trial_li3:"Sin cuenta, sin tarjeta",
+trial_btn:"Descargar desde GitHub Releases",
+pro_t:"PRO1 — de por vida, 1 PC",pro_price_note:"pago único",
+pro_li1:"Licencia de por vida para un PC: sin suscripción, sin renovaciones",
+pro_li2:"Funciona en la edición principal y en la de Server 2012",
+pro_li3:"Transferencia de licencia al cambiar de máquina",
+pro_li4:"Pago seguro y clave de licencia instantánea a través de Polar",
+pro_btn:"Comprar PRO1 en Polar",
+price_note:"Precios en dólares estadounidenses. Polar puede añadir impuestos según tu país. Pega la clave de licencia en la app para activarla: el mismo PC puede reinstalarse sin gastar otra activación.",
+honest_title:"Respuestas claras, antes de descargar",
+h1_t:"El programa aún no está firmado digitalmente",h1_d:"Windows SmartScreen mostrará una advertencia de «editor desconocido» en la primera ejecución. Es lo esperado por ahora. Descarga solo desde la versión oficial de GitHub enlazada en esta página, nunca desde un espejo ni un adjunto de mensaje.",
+h2_t:"Sin controlador de kernel, sin exageraciones",h2_d:"FirewallGuard no instala ningún controlador de kernel. Crea y mantiene reglas estándar del firewall de Windows (llamadas Safe_*) y vigila los registros: puedes inspeccionar, desactivar o eliminar cada regla tú mismo en el firewall de Windows.",
+h3_t:"Poscuántico: hoja de ruta, no una función",h3_d:"Las firmas de licencia usan hoy Ed25519. La preparación poscuántica está en la hoja de ruta; no está soportada en v1.0.3 y no afirmaremos lo contrario hasta que se publique.",
+h4_t:"Un guardián, no un antivirus",h4_d:"FirewallGuard controla quién puede llegar a tu servidor y te avisa rápido. Mantén tu antivirus, las actualizaciones de Windows y tus copias de seguridad: el canario te alerta, no restaura archivos.",
+faq_title:"Preguntas frecuentes",
+q1:"¿Me quedaré encerrado fuera de mi propio servidor?",a1:"Sigue el orden de la app: primero añade tu IP a la lista blanca de administradores y luego aplica las reglas. Tu IP de banda ancha se resincroniza cada 5 minutos. Si aun así algo sale mal, ejecuta desde la consola del servidor la recuperación de emergencia que muestra la ayuda de la app: elimina las reglas Safe_* y restaura la política de firewall predeterminada.",
+q2:"Windows dice «editor desconocido». ¿Es seguro?",a2:"El ejecutable aún no está firmado, por lo que SmartScreen advierte así con todo programa independiente nuevo. Descarga solo desde la versión oficial de GitHub en esta página. La firma está prevista cuando las ventas cubran el coste del certificado; hasta entonces preferimos decirlo claramente antes que ocultarlo.",
+q3:"¿Qué edición descargo?",a3:"Windows 10/11 o Server 2016–2025: el ejecutable principal FirewallGuard.exe. Windows Server 2012 o 2012 R2: FirewallGuard_Server2012.exe, manteniendo su carpeta assets junto al ejecutable. Una clave PRO1 activa cualquiera de las dos ediciones.",
+q4:"¿Qué pasa después de la prueba de 30 días?",a4:"Compra PRO1 en Polar, pega la clave de licencia en la app y se convierte en licencia de por vida para ese PC. Tus reglas, lista blanca y configuración quedan tal cual: nada que reinstalar ni reconfigurar.",
+q5:"¿Puedo mover la licencia a un servidor nuevo?",a5:"Sí. Desactiva en la máquina antigua para obtener un certificado de transferencia y luego activa en la nueva. Si la máquina antigua está averiada, contacta con soporte a través del repositorio de GitHub y la activación podrá restablecerse.",
+q6:"¿Sustituye a mi antivirus o a mis copias de seguridad?",a6:"No. FirewallGuard decide quién puede llamar a la puerta y grita cuando alguien prueba las ventanas. El antivirus, los parches y las copias de seguridad probadas siguen siendo tu trabajo; la comprobación de 60 segundos te ayuda a detectar los huecos.",
+foot_github:"Repositorio de GitHub",foot_release:"Descargar la versión v1.0.3",foot_buy:"Comprar PRO1 en Polar",
+foot_note:"FirewallGuard de PopSoft Studio. Windows es una marca de Microsoft. Telegram es una marca de Telegram Messenger Inc. Este producto no está afiliado a Microsoft ni a Telegram."
+}
+};
+var LANGS = ["en","zh-Hant","zh-Hans","ja","ko","de","es"];
+function applyLang(lang){
+  if(LANGS.indexOf(lang) < 0) lang = "en";
+  var dict = I18N[lang];
+  document.documentElement.lang = lang;
+  document.title = dict.meta_title;
+  var nodes = document.querySelectorAll("[data-i18n]");
+  for(var i=0;i<nodes.length;i++){
+    var key = nodes[i].getAttribute("data-i18n");
+    if(dict[key]) nodes[i].textContent = dict[key];
+  }
+  var btns = document.querySelectorAll(".lang button");
+  for(var j=0;j<btns.length;j++){
+    btns[j].setAttribute("aria-pressed", btns[j].getAttribute("data-lang") === lang ? "true" : "false");
+  }
+  try{ localStorage.setItem("fwguard-lang", lang); }catch(e){}
+}
+var saved = null;
+try{ saved = localStorage.getItem("fwguard-lang"); }catch(e){}
+applyLang(saved && LANGS.indexOf(saved) >= 0 ? saved : "en");
+var langBtns = document.querySelectorAll(".lang button");
+for(var k=0;k<langBtns.length;k++){
+  langBtns[k].addEventListener("click", function(){ applyLang(this.getAttribute("data-lang")); });
+}
+var themeBtn = document.getElementById("themeBtn");
+function currentDark(){
+  var t = document.documentElement.getAttribute("data-theme");
+  if(t === "dark") return true;
+  if(t === "light") return false;
+  return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+}
+try{
+  var savedTheme = localStorage.getItem("fwguard-theme");
+  if(savedTheme === "dark" || savedTheme === "light") document.documentElement.setAttribute("data-theme", savedTheme);
+}catch(e){}
+themeBtn.addEventListener("click", function(){
+  var next = currentDark() ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  try{ localStorage.setItem("fwguard-theme", next); }catch(e){}
+});
+</script>
+</body>
+</html>
