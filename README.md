@@ -77,11 +77,8 @@ flowchart LR
 4. 30-day full-featured trial. Buy on Polar from the activation screen; your license key is emailed to you. Paste it back to activate.
 5. Moving machines: use *Deactivate & Transfer* on the old machine, send the DEACT receipt + new Machine ID for a free reissue.
 
-### 💳 Licensing (30% OFF: `LAUNCH30`)
-* **1YR** (1 year, 1 PC): US$99/year
+### 💳 Licensing
 * **PRO1** (lifetime, 1 PC): US$249
-* **PRO3** (lifetime, 3 PCs): US$499
-* **ENTP** (lifetime, 10 PCs): US$999
 * Buy PRO1 on Polar: https://buy.polar.sh/polar_cl_NF1V5khD6RxjBS4ebyWcHwndwtEfRo9PAV9WF0ZClHc · kelvin.popsoft@gmail.com
 
 ---
@@ -116,11 +113,8 @@ flowchart LR
 4. 30 日全功能試用。喺啟用畫面經 Polar 購買，授權碼會電郵俾你，貼返入去即刻啟用。
 5. 換機：舊機用「註銷並遷移授權」攞 DEACT 憑證，連新機 Machine ID 俾我哋免費換發。
 
-### 💳 授權方案（7 折碼 `LAUNCH30`）
-* **1YR**（一年期單機）：US$99／年
+### 💳 授權方案
 * **PRO1**（單機永久）：US$249
-* **PRO3**（三機永久）：US$499
-* **ENTP**（企業十機永久）：US$999
 * Polar 購買 PRO1：https://buy.polar.sh/polar_cl_NF1V5khD6RxjBS4ebyWcHwndwtEfRo9PAV9WF0ZClHc · kelvin.popsoft@gmail.com
 
 ---
@@ -155,11 +149,8 @@ flowchart LR
 4. 30 天全功能试用。在激活画面经 Polar 购买，授权码会电邮给你，贴回去即可激活。
 5. 换机：旧机用「注销并迁移授权」拿 DEACT 凭证，连新机 Machine ID 给我们免费换发。
 
-### 💳 授权方案（7 折码 `LAUNCH30`）
-* **1YR**（一年期单机）：US$99／年
+### 💳 授权方案
 * **PRO1**（单机永久）：US$249
-* **PRO3**（三机永久）：US$499
-* **ENTP**（企业十机永久）：US$999
 * Polar 购买 PRO1：https://buy.polar.sh/polar_cl_NF1V5khD6RxjBS4ebyWcHwndwtEfRo9PAV9WF0ZClHc · kelvin.popsoft@gmail.com
 
 ---
@@ -194,11 +185,8 @@ flowchart LR
 4. 30日間全機能試用。認証画面から Polar で購入すると、ライセンスキーがメールで届きます。貼り付けて認証してください。
 5. 機種変更：旧機で「ライセンス移行」からDEACT証明書を取得し、新Machine IDと一緒に送付で無料再発行。
 
-### 💳 ライセンス（30%OFF `LAUNCH30`）
-* **1YR**（1年間・1台）：US$99／年
+### 💳 ライセンス
 * **PRO1**（永久・1台）：US$249
-* **PRO3**（永久・3台）：US$499
-* **ENTP**（永久・10台）：US$999
 * Polar で PRO1 購入：https://buy.polar.sh/polar_cl_NF1V5khD6RxjBS4ebyWcHwndwtEfRo9PAV9WF0ZClHc · kelvin.popsoft@gmail.com
 
 ---
@@ -233,11 +221,8 @@ flowchart LR
 4. 30일 전체 기능 체험. 인증 화면에서 Polar로 구매하면 라이선스 키가 이메일로 발송됩니다. 붙여넣어 인증하세요.
 5. 기기 교체: 구 기기에서 '라이선스 이전'으로 DEACT 증명서를 받아 새 Machine ID와 함께 보내면 무료 재발급됩니다.
 
-### 💳 라이선스 (30% 할인 `LAUNCH30`)
-* **1YR** (1년, 1대): US$99/년
+### 💳 라이선스
 * **PRO1** (영구, 1대): US$249
-* **PRO3** (영구, 3대): US$499
-* **ENTP** (영구, 10대): US$999
 * Polar PRO1 구매: https://buy.polar.sh/polar_cl_NF1V5khD6RxjBS4ebyWcHwndwtEfRo9PAV9WF0ZClHc · kelvin.popsoft@gmail.com
 
 ---
